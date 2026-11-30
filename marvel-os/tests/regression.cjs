@@ -76,6 +76,24 @@ check('Fresh installation selects the four-day physique programme', `
   assert.equal(state.config.plan,'split');assert.equal(sessionDays(),4);
   assert.equal(JSON.stringify(routineKeys()),JSON.stringify(['uppera','lowera','upperb','lowerb']));
 `);
+check('One-time physique upgrade activates four days without altering records or later choices', `
+  testFresh();const r=buildRoutine('a',1);
+  state.config.plan='starter';delete state.config.physiquePlanRevision;
+  state.schedule.days=[0,3];state.schedule.overrides[addDays(dateKey(),3)]={routine:'b',length:'short'};
+  state.sessions=[testComplete(testSession(r,{id:'old_starter_log',plan:'starter'}))];
+  state.active=testSession(r,{id:'old_starter_active',plan:'starter'});
+  state.active.items[0].sets[0]={kg:16,reps:10,rir:3,done:true};
+  state.pairing={mode:'custom',transition:15,recovery:135,custom:{'uppera:foundation':[{members:['curl','triceps'],rounds:2}]}};
+  const before={sessions:JSON.stringify(state.sessions),active:JSON.stringify(state.active),
+    overrides:JSON.stringify(state.schedule.overrides),pairing:JSON.stringify(state.pairing)};
+  migrateProgram();assert.equal(state.config.plan,'split');assert.equal(state.config.physiquePlanRevision,1);
+  assert.equal(JSON.stringify(state.schedule.days),JSON.stringify(defaultDays('split')));
+  assert.equal(JSON.stringify(state.sessions),before.sessions);assert.equal(JSON.stringify(state.active),before.active);
+  assert.equal(JSON.stringify(state.schedule.overrides),before.overrides);assert.equal(JSON.stringify(state.pairing),before.pairing);
+  state.config.plan='starter';state.schedule.days=[0,3];migrateProgram();
+  assert.equal(state.config.plan,'starter');assert.equal(JSON.stringify(state.schedule.days),JSON.stringify([0,3]));
+  assert.equal(JSON.stringify(state.active),before.active);
+`);
 check('All 384 routine/week/length/readiness builds are internally valid', `
   testFresh();let cases=0;
   for(const key of Object.keys(PHYSIQUE_ROUTINES))for(let week=1;week<=12;week++)for(const length of ['full','short'])for(const easier of [false,true]){
@@ -268,6 +286,7 @@ check('Backup validation accepts valid old and new states', `
 check('Backup validation rejects malformed pair metadata and configuration without mutation', `
   const baseline=JSON.stringify(state),badCases=[
     x=>x.pairing.transition=-1,x=>x.pairing.recovery=0,
+    x=>x.config.physiquePlanRevision=2,x=>x.config.physiquePlanRevision='1',
     x=>x.pairing.custom={'uppera:foundation':[{members:['incline','row'],rounds:2}]},
     x=>x.pairing.custom={'uppera:foundation':[{members:['row','row'],rounds:2}]},
     x=>x.pairing.custom={'uppera:foundation':[{members:['row','machinepress'],rounds:9}]},

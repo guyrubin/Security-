@@ -902,6 +902,7 @@ function sessionDetail(id){const s=state.sessions.find(x=>x.id===id);if(!s)retur
 function validPairing(v){if(!v||typeof v!=='object'||Array.isArray(v)||!['straight','recommended','custom'].includes(v.mode)||!Number.isInteger(v.transition)||v.transition<0||v.transition>90||!Number.isInteger(v.recovery)||v.recovery<30||v.recovery>300||!v.custom||typeof v.custom!=='object'||Array.isArray(v.custom))return false;return Object.entries(v.custom).every(([key,groups])=>{const [routine,block]=key.split(':');if(key.split(':').length!==2||!Object.hasOwn(PHYSIQUE_ROUTINES,routine)||!['foundation','strength','efficient'].includes(block)||!Array.isArray(groups)||groups.length>5)return false;const week=block==='foundation'?1:block==='strength'?5:9,base=workoutDefinition(routine,week),used=new Set();return groups.every(g=>{if(!g||!Array.isArray(g.members)||g.members.length!==2||!Number.isInteger(g.rounds)||g.rounds<1||g.rounds>4)return false;for(const id of g.members){if(!base.ids.includes(id)||base.anchor.includes(id)||used.has(id))return false;used.add(id)}return true})})}
 function migrateProgram(){
  if(state.config.trainingRevision!==PROGRAM_REVISION){state.config.trainingRevision=PROGRAM_REVISION;state.config.cycleStart=null;state.config.recoveryWeeks=true;state.schedule.anchor=dateKey();}
+ if(state.config.physiquePlanRevision!==1){state.config.plan='split';state.schedule.days=defaultDays('split');state.config.physiquePlanRevision=1;}
  state.config.recoveryWeeks??=true;state.pairing=validPairing(state.pairing)?state.pairing:pairingDefaults();
  ui.catalogQuery??='';ui.catalogMuscle??='All';ui.catalogEquipment??='All';ui.catalogPattern??='All';ui.catalogLevel??='All';ui.catalogLegacy??=false;
 }
@@ -974,6 +975,7 @@ function validateStateImport(x){
  if(!validateStateShape(x))return false;
  const c=x.config,n=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
  if(x.pairing!==undefined&&!validPairing(x.pairing))return false;
+ if(c.physiquePlanRevision!==undefined&&c.physiquePlanRevision!==1)return false;
  if(c.trainingRevision!==undefined&&(!Number.isInteger(c.trainingRevision)||c.trainingRevision<1||c.trainingRevision>PROGRAM_REVISION))return false;
  if(c.cycleStart!==undefined&&c.cycleStart!==null&&!validDay(c.cycleStart))return false;
  if(c.cycleStartedAt!==undefined&&!n(c.cycleStartedAt,0,Number.MAX_SAFE_INTEGER))return false;
