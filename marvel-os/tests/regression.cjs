@@ -32,7 +32,7 @@ function createVm(initialStorage = {}) {
   const document = {hidden:false,title:'',activeElement:null,querySelector:element,querySelectorAll:()=>[],
     getElementById:element,addEventListener(){},createElement:()=>element('created')};
   const window = {addEventListener(){},scrollTo(){},scrollY:0,location:{href:'https://example.invalid/'}};
-  const sandbox = {assert,console,document,window,localStorage:storage,navigator:{},Blob,URL:{
+  const sandbox = {assert,Buffer,console,document,window,localStorage:storage,navigator:{},Blob,URL:{
     createObjectURL(blob){sandbox.lastBlob=blob;return 'blob:test';},revokeObjectURL(){}},
     setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},
     structuredClone,TextEncoder,TextDecoder,Intl,Date};
@@ -71,6 +71,28 @@ function check(name,body){
   try {env.run(`(()=>{${body}\n})()`); console.log('PASS '+name);}
   catch(error){failures++;console.error('FAIL '+name+'\n  '+error.message);}
 }
+
+check('Every catalogue entry has a valid embedded exercise image', `
+  assert.equal(exercises.length,47);assert.equal(exercises.filter(e=>!catalogueMeta(e.id).legacy).length,40);
+  for(const e of exercises){
+    const src=IMAGES[e.id];assert(src&&src.startsWith('data:image/webp;base64,'),'missing image: '+e.id);
+    const bytes=Buffer.from(src.split(',')[1],'base64');
+    assert.equal(bytes.subarray(0,4).toString(),'RIFF',e.id);
+    assert.equal(bytes.subarray(8,12).toString(),'WEBP',e.id);assert(bytes.length>1000,e.id);
+    const markup=img(e.id);assert(markup.includes('data-exercise-image=\"'+e.id+'\"'));
+    assert(!markup.includes('exercise-symbol'),'placeholder: '+e.id);
+  }
+  const current=exercises.filter(e=>!catalogueMeta(e.id).legacy);
+  assert.equal(new Set(current.map(e=>IMAGES[e.id])).size,40,'current exercises need distinct movement images');
+`);
+check('Historical combined exercise labels identify the illustrated variation', `
+  const legacy=exercises.filter(e=>catalogueMeta(e.id).legacy);assert.equal(legacy.length,7);
+  for(const e of legacy){
+    assert(LEGACY_IMAGE_LABELS[e.id]);assert(IMAGES[LEGACY_IMAGE_IDS[e.id]]);
+    assert(visual(e,false).includes('Pictured: '+LEGACY_IMAGE_LABELS[e.id]));
+    assert(img(e.id).includes('alt=\"'+LEGACY_IMAGE_LABELS[e.id]+' illustration\"'));
+  }
+`);
 
 check('Fresh installation selects the four-day physique programme', `
   assert.equal(state.config.plan,'split');assert.equal(sessionDays(),4);

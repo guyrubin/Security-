@@ -1,0 +1,433 @@
+{
+  "revision": 1,
+  "generator": "Built-in image generation",
+  "style": "Photoreal exercise illustrations, dark gym, navy clothing and white trainers.",
+  "delivery": "Optimized WebP assets embedded in index.html; no external image host dependency.",
+  "newAssets": [
+    {
+      "id": "row",
+      "asset": "assets/exercises/row.webp",
+      "sha256": "1d41a756e0068e4a3c3e105ec8310937df6e2bd6b23c82a437f948d3627ebdf6",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one exercise catalogue illustration for a fitness app. The attached image is a STYLE REFERENCE ONLY: match its dark charcoal gym, realistic athletic adult male in navy T-shirt and navy joggers, white trainers, soft directional light, professional clear gym photography. NEW MOVEMENT: chest-supported dumbbell row. Show the athlete lying chest down on an incline bench at about 35 degrees, chest supported against the pad, feet braced on the floor, one dumbbell in each hand. Capture the row near the top: elbows travelling close to the torso, dumbbells beside the lower ribs, neutral wrists. His head and spine remain aligned. Three-quarter side view, entire athlete and bench visible. Landscape 5:3 composition with the subject and equipment centred and a little breathing room around them. Clear physically plausible hands, two arms and two dumbbells. No text, letters, arrows, branding, or watermark.",
+      "visualReview": "Correct supported chest-down row with two dumbbells; full person and bench visible.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "lateral",
+      "asset": "assets/exercises/lateral.webp",
+      "sha256": "b765bc1ad77acd51c52554f2dfc85bfacba1172be7c5461475e9348e00c9dc4f",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a SINGLE-ARM CABLE LATERAL RAISE, not a dumbbell exercise. The athlete stands side-on with a low cable tower on his left. His right hand holds one cable D-handle, right arm lifted laterally to just below shoulder height with a softly bent elbow. The thin taut cable runs diagonally from the handle across the front of his thighs to the low pulley near floor level on his left. Left hand rests lightly on the tower for balance. Torso upright, shoulders level, wrist neutral. Three-quarter frontal view makes the working arm and low pulley clearly visible.",
+      "visualReview": "Verified single-arm cable lateral raise: handle connected to low pulley across body; working arm raised to shoulder height.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "reardelt",
+      "asset": "assets/exercises/reardelt.webp",
+      "sha256": "a38de2ae6dc590ed0f0c82d0dd0f2fe29f27f15b2abe5a03f2f2eaca803cc68e",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show an INCLINE-BENCH REAR-DELT DUMBBELL FLY. Athlete lies chest-down on a bench inclined about30degrees, feet securely on floor. One modest dumbbell in each hand. Capture at the top of reverse fly: both arms spread wide sideways with slight fixed elbow bend, making a broad T across the shoulders, rather than elbows tucked against ribs like a row. Chest remains supported by bench and spine neutral. Three-quarter rear-side view shows the two arms spread outward and both dumbbells.",
+      "visualReview": "Verified chest-supported incline reverse fly: two dumbbells, arms spread laterally, chest supported.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "triceps",
+      "asset": "assets/exercises/triceps.webp",
+      "sha256": "5fae43581660ba20815aa25134891421a722d2cd8f857a5b0e7d355ddcbf4f8c",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a STANDING CABLE ROPE TRICEPS PRESSDOWN. Athlete stands upright facing a high cable pulley. He holds the two ends of one rope attachment attached to the cable from above. Capture the bottom position: elbows stay close to his sides and upper arms vertical; forearms extended downward with hands beside upper thighs, rope ends slightly apart. Feet stable, torso nearly vertical with a slight natural hinge, wrists neutral. Three-quarter side view shows the high pulley, rope, both hands and full body.",
+      "visualReview": "Verified cable rope pressdown: high pulley, hands at thighs, elbows held beside torso.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "curl",
+      "asset": "assets/exercises/curl.webp",
+      "sha256": "1e5400f704424eae8bf80dbc2832571922158387d15a7d685916b2dd72957a67",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show an INCLINE DUMBBELL BICEPS CURL, clearly distinct from a chest press. Athlete reclines against a bench backrest angled55degrees, shoulders behind his hips, feet flat. Upper arms hang down close to the torso, approximately vertical and slightly behind the trunk. One dumbbell in each hand with palms turned upward. Capture halfway through the curl: elbows stay down near the waist, forearms flexed to around90degrees and dumbbells in front of the lower ribs, not held at shoulders. Back and head supported, neutral wrists. Three-quarter side view shows the incline bench angle and downward-pointing elbows.",
+      "visualReview": "Verified incline dumbbell curl: reclining backrest, palms up, elbows low and distinct from shoulder press.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "onearmrow",
+      "asset": "assets/exercises/onearmrow.webp",
+      "sha256": "8f8dd12799f6696996095c687237c1176af56adcc11cf29fcab9ad29ed40c27b",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a SINGLE-ARM CABLE ROW. Athlete stands facing one low-to-mid-height cable pulley in a stable slightly staggered stance, knees soft and torso upright. Right hand holds one D-handle with a neutral grip. Capture the top of the row: right elbow bent and tucked close to his side, handle pulled beside his lower ribs. The taut cable extends horizontally from his hand toward the pulley at waist height. Left hand rests on his hip. Shoulder stays low, trunk square, no rotation. Three-quarter side view shows cable stack and full athlete; only one working handle, not two-handed row.",
+      "visualReview": "Verified standing one-arm cable row: single D-handle at ribs, horizontal taut cable, stable split stance.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "overheadtri",
+      "asset": "assets/exercises/overheadtri.webp",
+      "sha256": "d61ef45449c9541d9854378b17c53c22600d3add3767122905dd6460a593815c",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a STANDING OVERHEAD CABLE ROPE TRICEPS EXTENSION. Athlete faces away from a cable stack, using a low pulley behind him. One rope attaches to a taut cable coming from behind and below. He holds one rope end in each hand above and behind his head. Upper arms raised beside ears; elbows point upward and stay narrow. Capture bent-elbow starting position with hands slightly behind the crown of his head, about90degree elbow flexion. Stable split stance, ribs down, slight forward lean without a rounded back. Three-quarter side view clearly shows cable rising from low pulley behind him to rope above his head, full body and stack.",
+      "visualReview": "Verified overhead rope triceps extension: low pulley behind athlete, elbows raised beside head and bent, split stance.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "bulgarian",
+      "asset": "assets/exercises/bulgarian.webp",
+      "sha256": "5eabd77ef1394187d0922cd5c6a0d4d5c1f24cc47565ec88082042cce1c50675",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: Bulgarian split squat with two dumbbells. Side three-quarter view. Athlete's rear foot rests laces down on a stable flat bench behind him; forward foot planted fully on floor. Bottom position with front knee bent around90degrees, rear knee lowering toward floor, torso slightly inclined but spine neutral. One dumbbell hangs naturally in each straight arm beside hips. Show both feet, bench and dumbbells clearly.",
+      "visualReview": "Rear foot elevated on stable bench, two dumbbells, front foot planted, split-squat bottom position. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "legext",
+      "asset": "assets/exercises/legext.webp",
+      "sha256": "a6ad6a329b138860d389bc9c084e9de7532eccad3105dd1ab7b9f13af25d9a6d",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: seated leg extension on a proper selectorized leg-extension machine. Side three-quarter view. Athlete sits upright with back firmly against backrest, hips and thighs supported on seat, knees at seat edge and aligned to machine's knee-height pivot. Hands grip handles beside seat. Thick roller pad rests across FRONT of both lower shins just above ankles. Capture near extension: thighs horizontal and lower legs extended forward, feet elevated. Clearly show lever arm from knee-height pivot to shin roller and weight-stack linkage. This is NOT a leg curl: roller on front of shins, legs extending forwards.",
+      "visualReview": "Seated on leg-extension machine with front-shin roller and extended lower legs. Lever and weight stack visible. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "dbcurl",
+      "asset": "assets/exercises/dbcurl.webp",
+      "sha256": "89e88016872e8c276893544562f6c922921e464de0fd1b5b9e123d71201dc47d",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a SEATED DUMBBELL BICEPS CURL on an UPRIGHT BENCH, not an incline curl. Athlete sits upright at90degrees with back against vertical pad and feet planted. Upper arms vertical close to sides, shoulders relaxed. One dumbbell in each hand with palms up. Capture halfway curled with elbows still beside his waist and forearms bent to around90degrees, dumbbells in front of abdomen. Wrists straight, no lean or shrug. Frontal three-quarter view shows upright bench and entire seated body.",
+      "visualReview": "Verified seated dumbbell curl: upright backrest, palms up and upper arms beside torso.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "hacksquat",
+      "asset": "assets/exercises/hacksquat.webp",
+      "sha256": "39d7514b44307ceb434565d7778217aa8ae1524997a7df7f31e6dc8715be794a",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: machine hack squat, on a proper45-degree plate-loaded hack-squat sled. Athlete facing OUTWARD away from sled with BACK against the long padded angled sled, shoulders underneath two pads and hands holding handles beside shoulders. Feet fully planted on the large stationary angled footplate at bottom of rails, shoulder-width. Capture middle-to-bottom squat, knees bent approximately90degrees, back stays on pad. Full machine visible, two parallel45-degree rails guiding sled and plates mounted on sled. Not a leg press: athlete stands against moving back pad, feet on fixed bottom plate.",
+      "visualReview": "Back-supported angled sled, shoulder pads, fixed footplate, bent knees. Visually checked as hack squat.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "backsquat",
+      "asset": "assets/exercises/backsquat.webp",
+      "sha256": "ee2e7b2ea238f098cadcb951c65e6bd55eea45038c89bdb6bbb7a222e861132e",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: barbell back squat inside a squat rack with safety arms below the bar path. A straight barbell with modest black plates rests across upper trapezius, clearly behind his head, both hands gripping symmetrically outside shoulders. Side three-quarter view at bottom squat, thighs around parallel, feet shoulder-width fully planted, knees tracking toes, braced neutral spine and chest up. Show full barbell and rack safeties.",
+      "visualReview": "Bar behind head across upper back, symmetric grip, feet planted, squat rack and safeties visible. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "hipthrustbar",
+      "asset": "assets/exercises/hipthrustbar.webp",
+      "sha256": "a4ec13a65bade9c7f0ca70ec9369f777d6568e980c2183c1e9f6a5ab9d3e05c6",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: barbell hip thrust. Side view. Athlete's upper back supported securely across edge of stable flat bench behind him, knees bent around90degrees, both feet flat on floor. At top position, torso approximately horizontal from shoulders to hips and thighs, glutes lifted, ribs down and chin slightly tucked. A single straight barbell with black plates and thick foam hip pad lies horizontally across hip crease. Both hands stabilize bar. Entire athlete, bench, floor contact and both ends of bar visible. Bench on stable rubber floor, not rolling. Natural neutral neck.",
+      "visualReview": "Upper back supported on bench, padded barbell across hips, feet planted, hips raised. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "trapdeadlift",
+      "asset": "assets/exercises/trapdeadlift.webp",
+      "sha256": "746b2627dfff69ecdba4bb8f017a580d75c622a269071fe5f6097055e3d93104",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: trap-bar deadlift. Three-quarter front view. Athlete stands INSIDE a visibly hexagonal metal trap bar, gripping the two raised parallel side handles with straight arms and neutral palms facing inward. Moderate black plates on the left and right loading sleeves outside the hexagon. Capture halfway upward with modest knee bend, hips back, flat neutral back, chest lifted, bar close to body. Both feet fully planted hip-width INSIDE the hexagon. Show the full hexagonal frame surrounding his legs and both plates. No straight bar across knees.",
+      "visualReview": "Athlete inside hexagonal trap bar, parallel raised handles and neutral palms, plates outside frame, controlled partially bent-knee position. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "flatdbpress",
+      "asset": "assets/exercises/flatdbpress.webp",
+      "sha256": "f93e33f7437eec1699f4890fde3096eec6a7bae48e335d30ec348b944045958e",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a FLAT DUMBBELL CHEST PRESS, not incline. Athlete lies supine on a completely horizontal flat bench. Head and upper back supported, feet firmly planted on floor, hips on bench. One dumbbell in each hand at chest level in bottom position, elbows angled about45degrees from torso, elbows bent90degrees and forearms vertical so dumbbells are directly above elbows. Palms face forward or slightly inward. Side three-quarter view clearly shows HORIZONTAL bench and full body, with both dumbbells visible, wrists straight and no exaggerated spinal arch.",
+      "visualReview": "Verified flat horizontal bench, two dumbbells at chest level, forearms vertical and feet planted.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "seateddbpress",
+      "asset": "assets/exercises/seateddbpress.webp",
+      "sha256": "323a2e28525fea91bbc2a2d642d7c69aa95e259ed11653709014fbc26efc4fbd",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a SEATED DUMBBELL SHOULDER PRESS. Athlete sits against an almost upright85degree backrest with feet planted and ribs down. Two dumbbells raised overhead near top of press, elbows still very slightly bent; hands directly above shoulders with neutral straight wrists. Entire athlete and bench visible from three-quarter frontal side view, including BOTH dumbbells and overhead space. Clear vertical pressing posture rather than horizontal or incline chest press. Back supported and no pronounced lumbar arch.",
+      "visualReview": "Verified upright supported seated overhead press with two dumbbells overhead; full weights and body visible.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "assistedchin",
+      "asset": "assets/exercises/assistedchin.webp",
+      "sha256": "2fb92c55bebc80eb2f58e8dad61dd6d779de760ff4a0403d7e49ff84f1f214f2",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a MACHINE-ASSISTED CHIN-UP. Athlete uses a recognizable counterweighted assisted pull-up machine with visible weight stack, overhead fixed chin-up bar and a rectangular knee-assistance pad supported by a machine lever. Both knees rest on the knee pad, lower legs behind him. Both hands grasp the overhead bar SHOULDER WIDTH with an UNDERHAND supinated grip: palms facing his face. Capture near upper position with elbows bent down beside ribcage, chest gently raised and chin near bar height. Three-quarter side/front view shows entire athlete, underhand grip, knee pad, machine and weight stack. No dangling body without support, no wide overhand grip, no seated pulldown.",
+      "visualReview": "Verified machine-assisted chin-up, underhand shoulder-width grip, both knees supported by assistance pad, visible counterweight stack.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "cablefly",
+      "asset": "assets/exercises/cablefly.webp",
+      "sha256": "3ea76259cb5362477e9ac3050c711ce402a70f56ac62ec96d8f575f62b4d95ae",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Create one fitness exercise catalogue illustration. Attached image is a STYLE REFERENCE ONLY, not the desired movement. Match dark charcoal gym, athletic adult male model in navy T-shirt and navy joggers, white trainers, realistic anatomy, soft directional light and clear professional gym photography. Landscape 5:3 composition, entire athlete and necessary equipment visible and centered with breathing room. No text, letters, logos, arrows or watermarks. Show a STANDING CABLE CHEST FLY between two cable towers with pulleys at chest height and matching loads. Athlete has stable split stance and chest lifted. One D-handle in each hand with cables extending behind and outward to the corresponding left and right chest-height pulleys. Capture near mid-closing phase: both arms arcing forward at chest height, hands separated by about40cm, elbows only softly bent about20degrees and angle fixed. Torso upright, shoulders low. Frontal three-quarter view clearly shows both working cables attached to handles and both towers, complete athlete and feet. Do not show a pressing movement with bent90degree elbows.",
+      "visualReview": "Verified dual-cable chest fly with two handles and taut cables, softly bent elbows and stable split stance.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "calfraise",
+      "asset": "assets/exercises/calfraise.webp",
+      "sha256": "5b153223c3089776e44dacc11fa8136567b856b1898b5ae27cf5786d6474fb95",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: standing machine calf raise. Side three-quarter view of athlete upright under a weight-stack calf-raise machine, two padded shoulder rests on his shoulders, hands on handles. Balls of BOTH feet on a raised narrow fixed foot block, heels free beyond edge and visibly LIFTED at top of calf raise. Legs nearly straight with soft knees, upright neutral spine. Show feet and heels clearly, full machine, shoulder pads connected to vertical weighted lever, weight stack. No seated position.",
+      "visualReview": "Standing under shoulder pads, toes supported on block and both heels lifted, weight-stack machine visible. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "seatedcalf",
+      "asset": "assets/exercises/seatedcalf.webp",
+      "sha256": "7877e0b59b4d22a3676de9dd57f529172d283cda5ca1743f967519725351798c",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: seated machine calf raise. Side three-quarter view. Athlete seated upright on the small seat of a proper plate-loaded calf-raise machine, knees bent about90degrees. Two padded thigh rests press down on lower thighs just above knees and connect to a lever loaded with black plates. Balls of both feet on narrow raised toe block, both heels free beyond edge and visibly lifted at top. Hands hold handles on thigh-pad frame. Show full seated body, thigh pads, load lever, toe block and lifted heels clearly.",
+      "visualReview": "Seated calf machine, pads above knees, plate-loaded lever, balls of feet supported with heels lifted. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "pallof",
+      "asset": "assets/exercises/pallof.webp",
+      "sha256": "ae503d6ef3fc34c31710b8952b65f0903776f543a18626c5c5be5b841e74b4b8",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Cable Pallof press. Man standing upright side-on to a cable tower, both feet shoulder width firmly grounded, hips and chest facing straight ahead. Cable pulley at chest height on his left side, taut cable runs diagonally to a single handle held in BOTH hands directly in front of his sternum. Both arms extended forward at chest height, elbows very softly bent. Resist rotation: torso stays upright and square, not twisted toward the cable. Three-quarter front view shows cable pulling from the side, hands centred in front of chest and full body.",
+      "visualReview": "Upright stable stance, arms pressed forward, cable pulls from side; correct anti-rotation recognition.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "hangingkneeraise",
+      "asset": "assets/exercises/hangingkneeraise.webp",
+      "sha256": "0ad41016cf031f4b57036334b50afcb8aa86ecab76c4ff82bc214d895a5d1de1",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Hanging knee raise. Man hanging from a secure straight pull-up bar with both hands in a shoulder-width overhand grip, arms long overhead, shoulders controlled. Knees bent together and raised toward chest, pelvis gently curled forward at top, no swinging, feet off floor. Full body and secure pull-up station clearly visible. Three-quarter side view makes bent knees, vertical torso and overhead grip clear.",
+      "visualReview": "Full hang, knees tucked and pelvis curled, feet clear of floor; correct hanging knee-raise recognition.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "cablecrunch",
+      "asset": "assets/exercises/cablecrunch.webp",
+      "sha256": "023fc1cb3fffdf031b4eb9b13477e6f32a881284b529ef4a79d1cafc352f81d1",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Kneeling cable crunch. Man kneeling on a black floor mat a short distance in front of a cable stack, facing the machine. Rope attached to a HIGH pulley above his head, taut cable connects to centre of rope. Each hand holds one rope end beside his temples; elbows bent and hands stay beside head. At mid crunch his trunk curls, ribs moving toward pelvis, hips stay above knees without sitting back on heels. Three-quarter side view, entire man, mat and visible high pulley and cable connection.",
+      "visualReview": "Kneeling with high cable and rope ends beside head; curled trunk with hips above knees.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "reversecrunch",
+      "asset": "assets/exercises/reversecrunch.webp",
+      "sha256": "cb686d7736b9ad22b5066449f2316db7d727424562d42b61b64e1724484d9c75",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Reverse crunch on a black floor mat. Man lying on his back with head and shoulder blades resting on mat, arms along sides and palms down. Hips and knees bent about90degrees, knees toward chest, pelvis gently curled so tailbone lifts just a few centimetres from mat. No extreme rolling onto neck; small controlled movement. Side view clearly shows bent knees, slightly raised pelvis, relaxed neck and full body.",
+      "visualReview": "Supine bent-knee pelvic curl shown as a small range; complete body visible.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "plank",
+      "asset": "assets/exercises/plank.webp",
+      "sha256": "493f27b6d070395a4c094c529811107f1947458f3d0284f09fc57a59c21e0779",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Forearm plank on black floor mat. Man prone supported by his forearms and toes, elbows directly below shoulders, forearms parallel on mat, legs long behind him. Straight neutral line through shoulders, hips and ankles, abdomen braced, head aligned and gaze down. Not a push-up: forearms including elbows rest on mat. Side three-quarter view showing entire athlete and mat, no sagging back or hips raised.",
+      "visualReview": "Forearms and toes support body, elbows under shoulders, neutral trunk; correct forearm plank.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "hammercurl",
+      "asset": "assets/exercises/hammercurl.webp",
+      "sha256": "344f7b0931016c0f7a37e33d1151712f773d4e1ebf3cb627006bced74e98afd0",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Standing simultaneous dumbbell hammer curl. Man standing upright feet shoulder width, upper arms close to torso, one black hex dumbbell in each hand. Both elbows bent about90degrees at mid curl, NEUTRAL grip with thumbs facing up and palms facing each other, dumbbells held vertically. Wrists straight, no back lean or body swing. Three-quarter front view whole body with both dumbbells clearly visible.",
+      "visualReview": "Two dumbbells in neutral thumbs-up grip, upper arms close to torso, upright stance.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "gobletsquat",
+      "asset": "assets/exercises/gobletsquat.webp",
+      "sha256": "bb5838a7584508611138b5e1ca1484363129efaed6ea640e9089aba2e79f455f",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: dumbbell goblet squat. Three-quarter front view at bottom of squat, thighs about parallel, both heels fully on floor, knees tracking slightly outward over toes. Both hands cup the upper head of ONE vertically held dumbbell close to chest; lower head points down. Elbows inside knees, upright braced torso. Whole body visible, no bench or barbell.",
+      "visualReview": "One vertical dumbbell at chest, two hands, both feet planted, goblet squat bottom position. Visually checked.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "pushup",
+      "asset": "assets/exercises/pushup.webp",
+      "sha256": "9d530cad08a66d288051b8c5588ad875a160f93916ce75f7691918e7aa463aba",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Floor push-up on black mat, shown near bottom position. Man supported on palms and toes, hands slightly wider than shoulders, elbows angled back around45degrees from torso. Chest a few inches above mat, elbows bent. Head, shoulders, hips and ankles aligned without sagging, legs straight. Full side three-quarter view makes straight trunk and bent elbows clearly visible.",
+      "visualReview": "Low push-up position with hands and toes on mat, elbows bent back and trunk aligned; full body visible.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "barbellrdl",
+      "asset": "assets/exercises/barbellrdl.webp",
+      "sha256": "873756b91d592d55cda034a7753e4ff967a99ff8198c162d5afb3a7980e5817d",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. One exercise catalogue image. Attached image is STYLE REFERENCE ONLY: dark charcoal gym, realistic athletic adult male wearing fitted navy T-shirt, navy joggers and white trainers, soft directional light. Landscape 5:3 photograph, entire athlete and relevant equipment visible, subject centred with breathing room. No text, arrows, logos, branding or watermark. Physically plausible anatomy and equipment. NEW EXERCISE: barbell Romanian deadlift. Side three-quarter view at bottom hinge. Feet hip-width planted, knees softly bent slightly (not a squat), hips pushed backward, torso tilted forward with straight neutral spine and neck aligned. Hands shoulder-width overhand grip a STRAIGHT barbell close along shins just below knee level; moderate black plates. Arms remain straight. Entire athlete and both ends of bar visible. RDL hinge position clearly differentiated from squat.",
+      "visualReview": "Straight barbell below knees, hips hinged back with small knee bend, straight arms, planted feet. Visually checked as Romanian deadlift.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "facepull",
+      "asset": "assets/exercises/facepull.webp",
+      "sha256": "0230b66e9d41eb31c78acd833ed7d405d0afd3cc738c35505e0686e9960046eb",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Cable rope face pull. Man stands facing a cable tower with pulley set at eye height and cable horizontally taut. Stable upright stance, ribs down, no backward lean. He holds a rope attachment with one end in each hand and draws the ends toward either side of his head near ears. Elbows bent and raised comfortably out to sides, hands separate next to temples. Rope forms a visible V from cable clip toward his two hands. Three-quarter side view shows entire body, face-height pulley, cable and rope mechanism.",
+      "visualReview": "Rope pulled to eye level, separated hands beside head, raised bent elbows, visible cable and pulley at face height.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "abrollout",
+      "asset": "assets/exercises/abrollout.webp",
+      "sha256": "8ac068f894a58874b39e3bef5b530a0f0e41c4dd2f71ecf7ef0669fe44f0afc3",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Kneeling ab-wheel rollout on black floor mat, shown halfway extended. Both knees rest on mat, hips extended so shoulders hips and knees make a long near-straight diagonal line. Both arms reach forward with softly bent elbows, both hands securely grip opposite handles of ONE small exercise ab wheel touching floor in front. Abdomen braced, back neutral without sag, gaze down, lower legs behind with feet off floor. Full side view shows wheel, hands, knees and entire body.",
+      "visualReview": "Knees on mat, two hands on one wheel, braced extended trunk and wheel ahead of shoulders; full athlete visible.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    },
+    {
+      "id": "ezcurl",
+      "asset": "assets/exercises/ezcurl.webp",
+      "sha256": "0854f89ca97a86c54c07a7438542e221ad8dbc01bd28a01dc0b96eeaca1d36c0",
+      "dimensions": [
+        800,
+        480
+      ],
+      "prompt": "Use case: photorealistic-natural. Fitness exercise catalogue image. Attached image is STYLE REFERENCE ONLY. Match realistic athletic adult male with navy T-shirt, navy joggers, white trainers in a dark charcoal gym, black equipment, soft professional directional lighting. Landscape 5:3 composition, full athlete and relevant equipment visible and centred with breathing room. Single clear scene. Anatomically plausible body, exactly two arms and two legs, correct contact with equipment. No text, arrows, labels, logos, or watermark. New movement: Standing EZ-bar biceps curl. Man stands upright shoulder-width feet and no backward lean. Both hands grip the angled inner sections of ONE short zig-zag EZ curl bar, palms upward in a comfortable semi-supinated position. Small black weight plates are secured on both ends. Elbows near torso and flexed about90degrees; bar near lower ribs at mid curl. Clearly show the distinct bent shape of the EZ bar and both hands gripping it. Three-quarter front view entire athlete and bar.",
+      "visualReview": "Standing EZ-bar curl with angled bar visible, palms-up grip, elbows near torso and small plates on both ends.",
+      "method": "Built-in image generation; mechanical WebP optimization."
+    }
+  ],
+  "originalImagesPreserved": [
+    "incline",
+    "pulldown",
+    "machinepress",
+    "legpress",
+    "rdl",
+    "legcurl",
+    "seatedrow",
+    "dblateral",
+    "deadbug"
+  ],
+  "legacyRepresentativeImages": {
+    "squat": {
+      "imageId": "backsquat",
+      "label": "Barbell back squat"
+    },
+    "calf": {
+      "imageId": "calfraise",
+      "label": "Standing machine calf raise"
+    },
+    "abs": {
+      "imageId": "hangingkneeraise",
+      "label": "Hanging knee raise"
+    },
+    "ohp": {
+      "imageId": "seateddbpress",
+      "label": "Seated dumbbell shoulder press"
+    },
+    "ezcurl": {
+      "imageId": "ezcurl",
+      "label": "Standing EZ-bar curl"
+    },
+    "hipthrust": {
+      "imageId": "trapdeadlift",
+      "label": "Trap-bar deadlift"
+    },
+    "abwheel": {
+      "imageId": "abrollout",
+      "label": "Kneeling ab-wheel rollout"
+    }
+  }
+}
