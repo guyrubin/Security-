@@ -73,17 +73,17 @@ function check(name,body){
 }
 
 check('Every catalogue entry has a valid embedded exercise image', `
-  assert.equal(exercises.length,47);assert.equal(exercises.filter(e=>!catalogueMeta(e.id).legacy).length,40);
+  assert.equal(exercises.length,60);assert.equal(exercises.filter(e=>!catalogueMeta(e.id).legacy).length,53);
   for(const e of exercises){
-    const src=IMAGES[e.id];assert(src&&src.startsWith('data:image/webp;base64,'),'missing image: '+e.id);
+    const src=IMAGES[e.id];assert(src&&/^data:image\/(?:webp|jpeg);base64,/.test(src),'missing image: '+e.id);
     const bytes=Buffer.from(src.split(',')[1],'base64');
-    assert.equal(bytes.subarray(0,4).toString(),'RIFF',e.id);
-    assert.equal(bytes.subarray(8,12).toString(),'WEBP',e.id);assert(bytes.length>1000,e.id);
+    if(src.startsWith('data:image/webp;base64,')){assert.equal(bytes.subarray(0,4).toString(),'RIFF',e.id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',e.id)}
+    else {assert.equal(bytes[0],0xff,e.id);assert.equal(bytes[1],0xd8,e.id)}assert(bytes.length>1000,e.id);
     const markup=img(e.id);assert(markup.includes('data-exercise-image=\"'+e.id+'\"'));
     assert(!markup.includes('exercise-symbol'),'placeholder: '+e.id);
   }
   const current=exercises.filter(e=>!catalogueMeta(e.id).legacy);
-  assert.equal(new Set(current.map(e=>IMAGES[e.id])).size,40,'current exercises need distinct movement images');
+  assert.equal(new Set(current.map(e=>IMAGES[e.id])).size,53,'current exercises need distinct movement images');
 `);
 check('Historical combined exercise labels identify the illustrated variation', `
   const legacy=exercises.filter(e=>catalogueMeta(e.id).legacy);assert.equal(legacy.length,7);
@@ -350,6 +350,44 @@ check('Custom-pair validation rejects duplicate use and invalid references', `
     assert.equal(resumed.run('nextWorkIndex(state.active)'),env.run('nextWorkIndex(state.active)'));
     console.log('PASS Reload resumes the same pair, logged sets and paused recovery');
   }catch(error){failures++;console.error('FAIL reload preservation\n  '+error.message);}
+
+  check('Four scheduled sessions specialize upper body without a single leg movement', `
+    testFresh();
+    assert.equal(routineKeys().join(','),'uppera,lowera,upperb,lowerb');
+    for(const week of [1,5,9]){
+      const rs=routineKeys().map(k=>buildRoutine(k,week));
+      assert(rs.every(r=>!r.optional));
+      for(const r of rs)assert(r.items.every(i=>ex(i.id).cat!=='Legs'),r.name+' contains leg work');
+      assert(rs[1].items.filter(i=>ex(i.id).cat==='Arms').length>=2,'back/biceps lacks direct curls');
+      assert(rs[2].items.some(i=>ex(i.id).cat==='Shoulders'),'shoulder day missing delts');
+      assert(rs[3].items.filter(i=>ex(i.id).cat==='Core').length>=2,'finisher lacks abs');
+    }
+  `);
+  check('Fortnightly legs are extra and never count as a core session', `
+    testFresh();
+    const leg=buildRoutine('legs14',2),core=buildRoutine('uppera',1);
+    assert(leg.optional);assert(leg.items.some(i=>ex(i.id).cat==='Legs'));
+    assert(!routineKeys().includes('legs14'));
+    state.sessions=[testComplete(testSession(core,{id:'main_1'}))];
+    const before=coreCompleted().length;
+    state.sessions.push(testComplete(testSession(leg,{id:'optional_leg'})));
+    assert.equal(coreCompleted().length,before);
+    ui.previewWeek=1;assert(!roadmap().includes('data-routine="legs14"'));
+    ui.previewWeek=2;assert(roadmap().includes('data-routine="legs14"'));
+  `);
+  check('One-time upper-body migration keeps past logs and any active set snapshot', `
+    testFresh();state.config.upperBodyPlanRevision=3;
+    const core=buildRoutine('uppera',1);
+    state.sessions=[testComplete(testSession(core,{id:'historical'}))];
+    state.active=testSession(core,{id:'old-active'});state.active.items[0].sets[0]={kg:18,reps:9,rir:2,done:true};
+    state.checkins=[{date:'2026-11-30',weight:75}];
+    const history=JSON.stringify(state.sessions),active=JSON.stringify(state.active),checkins=JSON.stringify(state.checkins);
+    migrateProgram();
+    assert.equal(state.config.upperBodyPlanRevision,4);
+    assert.equal(JSON.stringify(state.sessions),history);
+    assert.equal(JSON.stringify(state.active),active);
+    assert.equal(JSON.stringify(state.checkins),checkins);
+  `);
   buildCases=env.run('globalThis.buildCases||0');
   console.log(JSON.stringify({app:appPath,tests,failures,buildCases,catalogueEntries:env.run('exercises.length')}));
   process.exitCode=failures?1:0;
