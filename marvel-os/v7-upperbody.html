@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel Transformation OS v7</title>
+<style>
+:root{
+ --bg:#07090d;--bg2:#0d1118;--panel:#111722;--panel2:#161d29;--line:#263244;
+ --text:#f7f9fc;--muted:#99a6b8;--red:#ff4d5e;--cyan:#5fe4ff;--gold:#f6c85f;
+ --green:#5bd47b;--purple:#ad8cff;--shadow:0 20px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 82% -10%,#1d2c43 0,transparent 28%),linear-gradient(180deg,#06080c,#0a0f17 38%,#070a0f);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+.app{max-width:1280px;margin:auto;padding:18px 16px 90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:1000;letter-spacing:-.08em;background:linear-gradient(135deg,var(--red),#a80025);box-shadow:0 10px 35px rgba(255,77,94,.2)}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}.brand b{font-size:17px}
+.countdown{font-size:12px;color:#ced8e6;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:#0c1118}
+.hero{position:relative;overflow:hidden;padding:34px;border:1px solid #2c3a50;border-radius:24px;background:linear-gradient(120deg,#111823 0%,#101722 55%,#0d141d 100%);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;right:-100px;top:-150px;border:65px solid rgba(95,228,255,.08);border-radius:50%}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:900}
+.hero h1{font-size:clamp(36px,6vw,72px);line-height:.92;margin:10px 0 12px;letter-spacing:-.055em;max-width:850px}
+.hero p{max-width:760px;color:#c5cfdd;font-size:17px;line-height:1.55}
+.heroGrid{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:end}@media(max-width:850px){.heroGrid{grid-template-columns:1fr}}
+.scoreRing{width:150px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-left:auto;background:conic-gradient(var(--cyan) calc(var(--score,0)*1%),#202b38 0);position:relative}
+.scoreRing:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#101722}.scoreRing div{position:relative;text-align:center}.scoreRing b{font-size:34px}.scoreRing small{display:block;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 12px;position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(7,9,13,.96),rgba(7,9,13,.88),transparent);backdrop-filter:blur(12px)}
+.tabbtn{white-space:nowrap;border:1px solid var(--line);background:#0e141d;color:#c8d2df;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:800}.tabbtn.active{background:#f3f6fa;color:#081019;border-color:#f3f6fa}
+.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{grid-column:span 12;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),#0f151e);padding:20px}.half{grid-column:span 6}.third{grid-column:span 4}.quarter{grid-column:span 3}@media(max-width:900px){.half,.third,.quarter{grid-column:span 12}}
+h2{font-size:25px;letter-spacing:-.03em;margin:0 0 12px}h3{font-size:17px;margin:17px 0 8px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:900}
+p,li{color:#c5cfdb;line-height:1.5}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.accent{color:var(--cyan)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.metric b{display:block;font-size:25px;margin:2px 0}.metric span{font-size:11px;color:var(--muted)}@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}}
+.todayPlan{display:grid;grid-template-columns:1.35fr .65fr;gap:15px}@media(max-width:850px){.todayPlan{grid-template-columns:1fr}}
+.workoutHero{border:1px solid #344760;background:linear-gradient(135deg,#162335,#111a27);padding:20px;border-radius:17px}.workoutHero h2{font-size:31px}
+.exerciseList{display:grid;gap:9px}.exerciseRow{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;background:#111926;border:1px solid #2a384c;border-radius:14px;padding:10px;cursor:pointer}.exerciseRow:hover{border-color:#4d6588}.miniVis{width:54px;height:54px;border-radius:11px;background:#0b1118;display:grid;place-items:center}.exerciseRow b{display:block}.pill{display:inline-block;border-radius:999px;padding:4px 8px;background:#1d2939;color:#bcd0e8;font-size:11px;margin-right:5px}
+.check{display:flex;align-items:center;gap:10px;padding:9px 0}.check input{width:19px;height:19px}
+.progress{height:11px;background:#202a38;border-radius:999px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--red),var(--cyan));width:0}
+button{border:0;border-radius:11px;padding:10px 14px;background:var(--red);color:white;font-weight:900;cursor:pointer}.secondary{background:#1b2533;color:#edf2f8;border:1px solid #35445b}.ghost{background:transparent;border:1px solid var(--line);color:#d7e1ed}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filterBtn{background:#101722;border:1px solid var(--line);color:#c6d0dc;padding:8px 11px}.filterBtn.active{background:#27364a}
+.library{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:1000px){.library{grid-template-columns:1fr 1fr}}@media(max-width:650px){.library{grid-template-columns:1fr}}
+.exCard{overflow:hidden;border:1px solid #2b394d;border-radius:17px;background:#101722;cursor:pointer;transition:.2s}.exCard:hover{transform:translateY(-2px);border-color:#506986}.visual{height:185px;background:radial-gradient(circle at 50% 25%,#202c3d,#0b1119 70%);display:grid;place-items:center;position:relative}.visual .muscleTag{position:absolute;right:10px;top:10px;background:rgba(8,13,19,.8);padding:6px 8px;border-radius:999px;font-size:10px;color:#dfeaf6;border:1px solid #34445b}.exBody{padding:14px}.exBody h3{margin:0 0 6px}.exMeta{font-size:12px;color:var(--muted)}
+.muscleMap{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}@media(max-width:700px){.muscleMap{grid-template-columns:1fr}}
+.bodyMap{max-width:230px;margin:auto}.zone{cursor:pointer;transition:.15s}.zone:hover{opacity:.8}
+.recipeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:1000px){.recipeGrid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.recipeGrid{grid-template-columns:1fr}}
+.recipe{border:1px solid #2c394d;border-radius:17px;overflow:hidden;background:#101722}.recipeTop{height:128px;padding:16px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#25213a,#122133)}.recipeTop .emoji{font-size:58px;margin-left:auto;filter:drop-shadow(0 10px 15px rgba(0,0,0,.35))}.recipeBody{padding:14px}.macro{display:flex;gap:7px;flex-wrap:wrap}.macro span{font-size:11px;border:1px solid #34445a;background:#172130;border-radius:999px;padding:5px 7px}
+.recipeDetails{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.recipe.open .recipeDetails{display:block}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.inputs{grid-template-columns:1fr 1fr}}label{display:block;font-size:11px;color:#9eabbb;margin-bottom:5px;font-weight:800}input,select{width:100%;border-radius:10px;border:1px solid #324157;background:#0b1119;color:#fff;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:#96a8bd;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.callout{border-left:3px solid var(--cyan);background:#0d151f;padding:13px 15px;border-radius:11px}.warning{border-left-color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalPanel{width:min(900px,100%);max-height:90vh;overflow:auto;border:1px solid #40516a;background:#0c121a;border-radius:20px;box-shadow:0 30px 100px rgba(0,0,0,.6)}.modalHeader{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0c121a;z-index:2}.modalHeader h2{margin:0}.close{background:#1a2432;border:1px solid #33445b;padding:8px 11px}.modalContent{padding:20px}.detailGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.detailGrid{grid-template-columns:1fr}}
+.bigVisual{background:radial-gradient(circle at 50% 25%,#223147,#0b1118 70%);border-radius:16px;min-height:320px;display:grid;place-items:center}
+.cue{padding:11px 12px;border:1px solid #2d3a4d;border-radius:11px;background:#111925;margin:8px 0}.cue b{color:white}.bad{border-color:#60424a}.good{border-color:#2f6242}
+.phaseStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.phase{border:1px solid #2d3a4d;border-radius:13px;padding:13px;background:#101722}.phase.active{border-color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(95,228,255,.22)}@media(max-width:750px){.phaseStrip{grid-template-columns:1fr 1fr}}
+.source{font-size:11px;color:#8190a1}
+.footer{margin-top:25px;font-size:11px;color:#788598}
+svg{max-width:100%;height:auto}
+
+.realVisual{height:220px;background:#090d13;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.realVisual img{width:100%;height:100%;object-fit:cover;display:block}
+.realVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,8,12,.78) 100%);pointer-events:none}
+.equipmentBadge{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 9px;border-radius:999px;background:rgba(7,11,17,.88);border:1px solid #43546c;color:#f2f6fb;font-size:10px;font-weight:900}
+.feelBadge{position:absolute;right:10px;bottom:10px;z-index:2;padding:6px 9px;border-radius:999px;background:rgba(255,77,94,.92);color:#fff;font-size:10px;font-weight:900}
+.photoFallback{padding:18px;text-align:center}.photoFallback b{display:block;font-size:18px;margin-bottom:8px}.photoFallback span{color:#95a4b7;font-size:12px}
+.lookFor{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.lookFor div{background:#111925;border:1px solid #2c394d;border-radius:12px;padding:10px}.lookFor small{display:block;color:#8998aa;text-transform:uppercase;font-size:9px;letter-spacing:.08em}.lookFor b{display:block;margin-top:3px;font-size:13px}
+.muscleMini{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid #2c394d;border-radius:14px;background:#0f1620}.muscleMini svg{width:110px;height:170px}.muscleMini h3{margin:0 0 4px}.muscleMini .feel{font-size:18px;color:#fff;font-weight:900}.muscleMini .avoidFeel{font-size:12px;color:#ffb8bf;margin-top:7px}
+.photoSource{font-size:10px;color:#6e7d90;margin-top:7px}
+@media(max-width:650px){.lookFor{grid-template-columns:1fr}.muscleMini{grid-template-columns:100px 1fr}.realVisual{height:200px}}
+
+
+/* v5 — intelligence without clutter */
+.sessionTop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 12px;padding:12px 14px;border:1px solid #2d3c50;border-radius:13px;background:#0c141e}
+.sessionTop .sessionCount{font-size:12px;color:#aebbd0}.sessionTop .sessionCount b{font-size:20px;color:#fff;margin-right:3px}
+.sessionProgress{flex:1;max-width:330px;height:8px;background:#202b39;border-radius:999px;overflow:hidden}.sessionProgress div{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--cyan));transition:.2s}
+.exerciseRow.todayRow{grid-template-columns:34px 58px 1fr auto;padding:9px 11px}
+.exerciseDone{width:22px;height:22px;accent-color:#5bd47b;cursor:pointer}
+.exerciseRow.todayRow.completed{opacity:.62;background:#0c131c}.exerciseRow.todayRow.completed b{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#6a7788}
+.rowPrescription{text-align:right}.rowPrescription strong{display:block;font-size:12px}.rowPrescription small{display:block;color:#8291a4;font-size:10px;margin-top:3px}
+.dailyTargets{display:grid;gap:9px;margin-top:10px}.targetRow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 11px;border:1px solid #2b394d;border-radius:12px;background:#101823}.targetRow input{width:19px;height:19px;accent-color:#5bd47b}.targetRow b{display:block;font-size:13px}.targetRow span{display:block;font-size:10px;color:#8797aa;margin-top:2px}.targetValue{font-size:11px!important;color:#d8e4f1!important;background:#182434;border-radius:999px;padding:5px 7px;white-space:nowrap}
+.focusCard{padding:12px 13px;border:1px solid #30425a;background:linear-gradient(135deg,#142133,#101823);border-radius:13px;margin-top:12px}.focusCard .eyebrow{color:#7fdff2}.focusCard b{font-size:15px}.focusCard p{margin:5px 0 0;font-size:12px}
+.extendBar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.microBtn{padding:8px 10px;font-size:11px;background:#192433;border:1px solid #33455d;color:#dbe7f4}.extendPanel{display:none;margin-top:10px;padding:12px;border:1px solid #2c3b50;border-radius:12px;background:#0d141d}.extendPanel.open{display:block}.extendGrid{display:grid;grid-template-columns:1fr 120px auto;gap:8px}@media(max-width:650px){.extendGrid{grid-template-columns:1fr 100px}.extendGrid button{grid-column:1/-1}}
+.customExercise{grid-template-columns:34px 58px 1fr auto!important}
+.calendarShell{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.7fr);gap:15px}@media(max-width:920px){.calendarShell{grid-template-columns:1fr}}
+.calendarToolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.calendarToolbar button{padding:8px 11px}.calendarTitle{font-size:22px;font-weight:900;letter-spacing:-.03em;text-align:center}
+.calendarWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}.calendarWeek div{text-align:center;color:#7f90a3;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calCell{min-height:102px;border:1px solid #28364a;border-radius:12px;background:#0d141d;padding:8px;position:relative;cursor:pointer;text-align:left;color:#fff}.calCell:hover{border-color:#4a607d}.calCell.out{opacity:.24}.calCell.today{border-color:#5fe4ff;box-shadow:inset 0 0 0 1px rgba(95,228,255,.17)}.calCell.selected{background:#152131;border-color:#7387a1}.calNum{font-weight:900;font-size:12px}.calLabel{margin-top:9px;font-size:10px;line-height:1.22;color:#e0e8f2;font-weight:800}.calPhase{font-size:8px;color:#76869a;margin-top:5px}.calStatus{position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#425168}.calCell.full .calStatus{background:#5bd47b}.calCell.partial .calStatus{background:#f6c85f}.calCell.rest .calLabel{color:#8fa0b3}
+.calendarSide{border:1px solid #2b394e;background:#101722;border-radius:16px;padding:16px;align-self:start;position:sticky;top:72px}.calendarSide h2{font-size:21px}.calStatGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.calStat{padding:10px;border:1px solid #2b394d;border-radius:11px;background:#0d151f}.calStat span{display:block;color:#8292a6;font-size:9px;text-transform:uppercase;letter-spacing:.07em}.calStat b{display:block;font-size:17px;margin-top:4px}
+.calendarExercise{padding:8px 0;border-bottom:1px solid #263448;font-size:12px;display:flex;justify-content:space-between;gap:8px}.calendarExercise:last-child{border:0}.calendarExercise span{color:#8b9aae}.legendLine{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#8594a8}.legendDot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.smartStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.smartStrip div{padding:10px;border:1px solid #2a394c;border-radius:11px;background:#0d151f}.smartStrip span{display:block;font-size:9px;color:#8393a7;text-transform:uppercase}.smartStrip b{display:block;margin-top:3px;font-size:13px}@media(max-width:650px){.smartStrip{grid-template-columns:1fr}}
+
+
+/* v6 — mobile execution machine */
+:root{--safe:env(safe-area-inset-bottom,0px)}
+body{padding-bottom:calc(76px + var(--safe))}
+.mobileBottomNav{display:none}
+.setLogger{display:none;border-top:1px solid #27364a;margin-top:8px;padding-top:10px}
+.todayRow.expanded .setLogger{display:block}
+.todayRow{position:relative}
+.todayRow .exerciseOpen{cursor:pointer}
+.todayRow .rowMain{min-width:0}
+.exerciseMetaLine{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.exerciseMetaLine .pill{font-size:9px;padding:4px 6px}
+.lastSession{margin-top:8px;padding:8px 10px;border:1px solid #2d3b4e;background:#0d151f;border-radius:10px;font-size:11px;color:#aebbd0}
+.lastSession b{color:#fff}
+.beatTarget{margin-top:7px;padding:8px 10px;border-left:3px solid var(--cyan);background:#0c151f;border-radius:9px;font-size:11px;color:#dfe8f2}
+.setTable{display:grid;gap:7px;margin-top:10px}
+.setRow{display:grid;grid-template-columns:34px 1fr 1fr 34px;gap:7px;align-items:center}
+.setRow .setNum{font-size:11px;color:#8796a8;text-align:center}
+.setRow input{padding:9px 8px;text-align:center}
+.setDone{width:20px;height:20px;accent-color:#5bd47b}
+.setHeader{display:grid;grid-template-columns:34px 1fr 1fr 34px;gap:7px;font-size:9px;color:#76879a;text-transform:uppercase;letter-spacing:.07em;text-align:center}
+.exerciseActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.exerciseActions button{padding:8px 10px;font-size:10px}
+.nextExerciseBar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 12px;border:1px solid #33455d;border-radius:12px;background:#111b27}
+.nextExerciseBar.show{display:flex}
+.nextExerciseBar b{font-size:12px}.nextExerciseBar span{font-size:10px;color:#8696aa}
+.quickActionStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.quickAction{padding:10px 8px;border:1px solid #2e3c50;border-radius:11px;background:#101822;text-align:center}
+.quickAction span{display:block;font-size:9px;color:#8091a5;text-transform:uppercase}
+.quickAction b{display:block;font-size:12px;margin-top:3px}
+.desktopOnly{display:block}
+.mobileOnly{display:none}
+.todayCompactHeader{display:none}
+.phoneSectionTitle{display:none}
+.kpiInline{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kpiInline span{font-size:10px;color:#c7d4e1;background:#172231;border:1px solid #2f4055;padding:5px 7px;border-radius:999px}
+.foodQuick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.foodQuick button{padding:10px;font-size:11px}
+.phoneCard{border:1px solid #2b394d;border-radius:14px;background:#101722;padding:13px;margin-top:10px}
+.streakRow{display:flex;justify-content:space-between;gap:8px;align-items:center}.streakRow b{font-size:18px}
+@media(max-width:760px){
+ body{padding-bottom:calc(86px + var(--safe))}
+ .app{padding:10px 10px 24px}
+ .topbar{display:none}
+ .hero{display:none}
+ .tabs{display:none}
+ .desktopOnly{display:none!important}
+ .mobileOnly{display:block}
+ .todayCompactHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 6px}
+ .todayCompactHeader .miniBrand{display:flex;align-items:center;gap:9px}.todayCompactHeader .miniBrand .logo{width:36px;height:36px;border-radius:11px}
+ .todayCompactHeader b{font-size:14px}.todayCompactHeader small{display:block;color:#7f8ea1;font-size:9px;margin-top:2px}
+ .todayPlan{display:block}
+ .workoutHero{padding:14px;border-radius:16px;background:linear-gradient(180deg,#111a27,#0e151f)}
+ .workoutHero h2{font-size:24px;line-height:1.05;margin-bottom:8px}
+ .workoutHero>p{font-size:12px;margin-top:4px}
+ .sessionTop{padding:10px 11px;margin:11px 0}
+ .sessionTop .sessionCount b{font-size:18px}
+ .exerciseRow.todayRow{display:block;padding:10px;border-radius:13px}
+ .exerciseRow.todayRow .exerciseDone{position:absolute;right:10px;top:10px;width:24px;height:24px}
+ .exerciseRow.todayRow .miniVis{width:64px;height:64px;float:left;margin-right:10px;margin-bottom:7px}
+ .exerciseRow.todayRow .exerciseOpen{padding-right:34px;min-height:64px}
+ .exerciseRow.todayRow .exerciseOpen b{font-size:14px;line-height:1.15}
+ .exerciseRow.todayRow .exerciseOpen .small{font-size:10px;line-height:1.25}
+ .exerciseRow.todayRow .rowPrescription{clear:both;text-align:left;display:flex;gap:7px;align-items:center;margin-top:4px}
+ .exerciseRow.todayRow .rowPrescription strong{font-size:11px;background:#182333;border:1px solid #314159;padding:5px 7px;border-radius:999px}
+ .exerciseRow.todayRow .rowPrescription small{font-size:10px}
+ .setLogger{clear:both}
+ .setRow,.setHeader{grid-template-columns:28px 1fr 1fr 32px}
+ .setRow input{font-size:16px;min-width:0}
+ .dailyTargets{gap:7px}
+ .targetRow{padding:9px}
+ .targetRow b{font-size:12px}.targetRow span{font-size:9px}
+ .todayPlan>.card{margin-top:10px;padding:13px}
+ .smartStrip{grid-template-columns:repeat(3,1fr);gap:6px}
+ .smartStrip div{padding:8px}
+ .smartStrip b{font-size:11px}
+ .focusCard{margin-top:8px;padding:10px}
+ .extendBar{margin-top:10px}
+ .calendarShell{display:block}
+ .calendarSide{position:static;margin-top:10px}
+ .calendarGrid{gap:3px}
+ .calCell{min-height:76px;padding:5px;border-radius:9px}
+ .calLabel{font-size:8px;margin-top:6px}.calPhase{display:none}
+ .calendarToolbar{margin-top:6px}
+ .calendarTitle{font-size:18px}
+ .library,.recipeGrid{grid-template-columns:1fr}
+ .card{padding:14px;border-radius:15px}
+ h2{font-size:21px}
+ .mobileBottomNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(8,12,18,.96);backdrop-filter:blur(16px);border-top:1px solid #2a374a;padding:7px 8px calc(7px + var(--safe))}
+ .mobileBottomNav button{background:transparent;border:0;color:#7f8ea1;padding:7px 4px;border-radius:10px;font-size:9px;font-weight:800}
+ .mobileBottomNav button .navIcon{display:block;font-size:19px;line-height:1;margin-bottom:4px}
+ .mobileBottomNav button.active{color:#fff;background:#131e2b}
+ .phoneSectionTitle{display:block;margin:4px 0 10px}
+ .phoneSectionTitle .eyebrow{margin-bottom:3px}
+ .modal{padding:8px}.modalPanel{max-height:94vh;border-radius:16px}.modalContent{padding:13px}.modalHeader{padding:12px 14px}
+ .detailGrid{grid-template-columns:1fr}
+ .bigVisual{min-height:220px}
+}
+
+
+/* v7: training controls and fail-safe reference visuals */
+.trainingControls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(185px,.8fr);gap:13px;align-items:center;padding:16px;margin:8px 0 14px;border-radius:15px;border:1px solid #334862;background:#132133}
+.trainingControls label{font-size:13px;color:#eef5ff}.trainingControls select{margin-top:5px}
+.toggleRow{display:flex;align-items:center;gap:10px}.toggleRow input{width:auto;accent-color:#5fe4ff}
+.programQuickStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.programQuickStats div{border:1px solid #304059;background:#121c29;padding:12px;border-radius:13px}.programQuickStats strong{font-size:24px;display:block}.programQuickStats small{font-size:10px;color:#b9cadb}
+.trainingSession{border:1px solid #2a394c;background:#0d141d;border-radius:16px;padding:16px;margin:13px 0}.trainingSession h2{margin-top:4px}
+.supersetGroup{border-top:1px solid #24374c;padding-top:7px;margin-top:13px}.superHeader{font-size:11px;font-weight:900;letter-spacing:.06em;color:#5fe4ff;padding:8px 3px}.todayPair{margin-top:10px}
+.thumbVis{position:relative;overflow:hidden}.thumbVis>svg{width:100%;height:100%}.thumbVis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.realVisual>svg{position:absolute;width:80%;height:85%;opacity:.85}.realVisual>img{position:relative;z-index:1}.realVisual.brokenPhoto>svg{opacity:1}.realVisual .equipmentBadge,.realVisual .feelBadge{z-index:2}
+@media(max-width:680px){.trainingControls{grid-template-columns:1fr}.programQuickStats{grid-template-columns:repeat(2,1fr)}.trainingSession{padding:11px}.trainingSession .exerciseRow{grid-template-columns:50px 1fr;}.trainingSession .exerciseRow>div:last-child{grid-column:2}.superHeader{font-size:10px}}
+
+@media(max-width:680px){
+ .mobileBottomNav{grid-template-columns:repeat(5,minmax(0,1fr));}
+ .mobileBottomNav button{font-size:9px;padding:8px 2px;min-width:0}
+ .mobileBottomNav button .navIcon{font-size:19px}
+ .mobileMoreMenu{position:fixed;z-index:101;left:8px;right:8px;bottom:calc(76px + var(--safe));background:#111c2a;border:1px solid #36526f;border-radius:15px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px;box-shadow:0 15px 55px rgba(0,0,0,.7)}
+ .mobileMoreMenu[hidden]{display:none!important}
+ .mobileMoreMenu button{border-radius:9px;background:#203149;border:1px solid #3a536c}
+}
+@media(min-width:681px){.mobileMoreMenu{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="topbar">
+   <div class="brand"><div class="logo">M</div><div><b>Marvel Transformation OS</b><small>Upper-body specialization • 2026–27</small></div></div>
+   <div class="countdown" id="countdown">Loading…</div>
+ </div>
+
+ <section class="hero">
+  <div class="heroGrid">
+   <div>
+    <div class="kicker">Transformation command system</div>
+    <h1>BUILD THE FRAME.<br>KEEP THE SPEED.</h1>
+    <p>An upper-body specialization program built for a superhero-style V-taper: upper chest, shoulders, back, arms and core. Four workouts, cycling-compatible leg maintenance, measured progress, and real exercise references.</p>
+   </div>
+   <div class="scoreRing" id="scoreRing"><div><b id="heroScore">0%</b><small>today</small></div></div>
+  </div>
+ </section>
+
+ <nav class="tabs" aria-label="Main navigation">
+  <button class="tabbtn active" data-tab="today">Today</button>
+  <button class="tabbtn" data-tab="training">Training</button>
+  <button class="tabbtn" data-tab="academy">Exercise Academy</button>
+  <button class="tabbtn" data-tab="nutrition">Nutrition</button>
+  <button class="tabbtn" data-tab="recipes">Keto Recipes</button>
+  <button class="tabbtn" data-tab="calendar">Calendar</button>
+  <button class="tabbtn" data-tab="progress">Progress</button>
+  <button class="tabbtn" data-tab="settings">Settings</button>
+ </nav>
+
+ 
+ <div class="todayCompactHeader mobileOnly">
+   <div class="miniBrand"><div class="logo">M</div><div><b>Marvel OS</b><small id="mobileDateLabel">Today</small></div></div>
+   <div class="countdown" id="mobileCountdown">—</div>
+ </div>
+
+<main>
+  <section class="tab active" id="today">
+   <div class="todayPlan">
+    <div class="workoutHero">
+      <div class="eyebrow">Today’s mission</div>
+      <h2 id="todayWorkoutTitle">Upper A — Upper Chest + Width</h2>
+      <p id="todayWorkoutText">High-value hypertrophy work. Own the eccentric, use full controlled range, finish compounds with 1–3 clean reps in reserve.</p>
+      <div class="sessionTop">
+        <div class="sessionCount"><b id="exerciseDoneCount">0</b>/<span id="exerciseTotalCount">0</span> exercises</div>
+        <div class="sessionProgress"><div id="sessionProgressBar"></div></div>
+        <div class="small" id="sessionPercent">0%</div>
+      </div>
+      <div class="exerciseList" id="todayExercises"></div><div class="nextExerciseBar" id="nextExerciseBar"></div>
+      <div class="extendBar">
+        <button class="microBtn" id="toggleAddExercise" type="button">+ Add exercise</button>
+        <button class="microBtn" id="resetWorkoutToday" type="button">Reset session</button>
+      </div>
+      <div class="extendPanel" id="addExercisePanel">
+        <div class="extendGrid">
+          <input id="customExerciseName" placeholder="Exercise name">
+          <input id="customExerciseDose" placeholder="e.g. 3×12">
+          <button class="secondary" id="addExerciseBtn" type="button">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Daily execution</div><h2>Only what moves the result</h2>
+      <div class="focusCard"><div class="eyebrow">Today's focus</div><b id="todayFocusLine">Upper chest + back width</b><p id="todayFocusCue">Stable setup. Full useful range. Progress only clean reps.</p></div>
+      <div class="dailyTargets" id="dailyTargets"></div><div class="quickActionStrip mobileOnly"><div class="quickAction"><span>Protein</span><b id="mobileProtein">—</b></div><div class="quickAction"><span>Calories</span><b id="mobileCalories">—</b></div><div class="quickAction"><span>Steps</span><b>8–12k</b></div><div class="quickAction"><span>Sleep</span><b>7h+</b></div></div>
+      <div class="progress" style="margin-top:14px"><div id="dailyBar"></div></div>
+      <p><b id="dailyScore">0%</b> total execution</p>
+      <button id="saveDay">Save today</button>
+      <div class="smartStrip">
+        <div><span>Training</span><b id="trainingScoreMini">0%</b></div>
+        <div><span>Targets</span><b id="targetScoreMini">0%</b></div>
+        <div><span>Phase</span><b id="phaseMini">Calibration</b></div>
+      </div>
+    </div>
+   </div>
+
+   <div class="grid" style="margin-top:15px">
+    <div class="card half"><div class="eyebrow">Current phase</div><h2 id="phaseTitle">Phase 1 — Calibration</h2><p id="phaseText"></p><div class="phaseStrip" id="phaseStrip"></div></div>
+    <div class="card half"><div class="eyebrow">The efficiency doctrine</div><h2>Every rep must earn its place</h2><div class="callout"><b>Stable setup → long useful range → controlled eccentric → hard concentric → stop when form changes.</b></div><p>More complexity is not automatically more growth. The interface follows the same principle: one object, one job.</p></div>
+   </div>
+  </section>
+
+  <section class="tab" id="training"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Program</div><h2>Weekly training</h2></div>
+   <div class="grid">
+    <div class="card">
+     <div class="eyebrow">Weekly architecture</div><h2>4 upper-priority sessions + optional pump</h2><p class="small">Chest, delts, lats, upper-back thickness, biceps, triceps, and three varied core exposures. Only 4 direct leg sets per week alongside cycling.</p>
+     <div id="trainingDays"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="tab" id="academy"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Learn</div><h2>Exercise Academy</h2></div>
+   <div class="grid">
+    <div class="card">
+      <div class="eyebrow">Exercise Academy</div><h2>See it. Understand it. Execute it.</h2>
+      <p>Tap an exercise and you should be able to identify it in the gym immediately: real reference image, the exact equipment to look for, where you should feel it, setup, execution cues and rep-killing mistakes.</p>
+      <div class="filters" id="academyFilters"></div>
+      <div class="library" id="exerciseLibrary"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="tab" id="nutrition"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Fuel</div><h2>Nutrition</h2></div>
+   <div class="grid">
+    <div class="card half">
+      <div class="eyebrow">Macro engine</div><h2>Fuel the transformation</h2>
+      <div class="inputs">
+       <div><label>Sex for equation</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+       <div><label>Age</label><input id="age" type="number" value="40"></div>
+       <div><label>Height cm</label><input id="height" type="number" value="180"></div>
+       <div><label>Weight kg</label><input id="weight" type="number" step=".1" value="85"></div>
+       <div><label>Activity</label><select id="activity"><option value="1.35">Light</option><option value="1.5" selected>Moderate</option><option value="1.65">High</option></select></div>
+       <div><label>Deficit</label><select id="deficit"><option value=".1">10%</option><option value=".15" selected>15%</option><option value=".2">20%</option></select></div>
+       <div><label>Protein g/kg</label><select id="protein"><option>1.6</option><option selected>1.8</option><option>2.0</option></select></div>
+       <div><label>Diet mode</label><select id="dietMode"><option value="balanced">Performance balanced</option><option value="keto" selected>Keto</option></select></div>
+      </div>
+      <div style="margin-top:12px"><button id="calcMacros">Calculate & save</button></div>
+      <div class="metrics" style="margin-top:14px">
+       <div class="metric"><span>Calories</span><b id="calories">—</b></div><div class="metric"><span>Protein</span><b id="proteinOut">—</b></div>
+       <div class="metric"><span>Fat</span><b id="fatOut">—</b></div><div class="metric"><span>Carbs</span><b id="carbsOut">—</b></div>
+      </div>
+    </div>
+    <div class="card half">
+      <div class="eyebrow">Keto rules</div><h2>Low carb, high control</h2>
+      <div class="cue good"><b>Protein remains the anchor.</b><br><span class="small">Keto is not permission for unlimited fat. Calories still determine the cut.</span></div>
+      <div class="cue"><b>Net carbs: ~20–30g/day starting point.</b><br><span class="small">Use mostly vegetables, dairy and trace carbs from whole foods.</span></div>
+      <div class="cue"><b>Electrolytes matter more.</b><br><span class="small">Low-carb eating can shift water and sodium balance. Salt food normally unless medically restricted.</span></div>
+      <div class="cue"><b>Training performance is the referee.</b><br><span class="small">If repeated performance drops, sleep worsens or adherence becomes harder, use the balanced mode instead.</span></div>
+      <div class="cue bad"><b>Do not chase ketosis harder than the physique goal.</b><br><span class="small">The objective is a leaner, stronger body—not a higher ketone reading.</span></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="tab" id="recipes"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Eat</div><h2>Keto Recipes</h2></div>
+   <div class="grid">
+    <div class="card">
+      <div class="eyebrow">Recipe Lab</div><h2>Keto meals built for a cut</h2>
+      <p>High-protein, repeatable and portion-aware. Macros are approximate and depend on exact brands and weights.</p>
+      <div class="filters" id="recipeFilters"></div>
+      <div class="recipeGrid" id="recipeGrid"></div>
+    </div>
+   </div>
+  </section>
+
+
+  <section class="tab" id="calendar"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Plan</div><h2>Calendar</h2></div>
+   <div class="calendarShell">
+    <div class="card">
+      <div class="eyebrow">Transformation calendar</div>
+      <h2>The whole program, one clean timeline</h2>
+      <div class="calendarToolbar">
+        <button class="secondary" id="calendarPrev" type="button">←</button>
+        <div class="calendarTitle" id="calendarTitle"></div>
+        <button class="secondary" id="calendarNext" type="button">→</button>
+      </div>
+      <div class="calendarWeek"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+      <div class="calendarGrid" id="calendarGrid"></div>
+      <div class="legendLine">
+        <span><span class="legendDot" style="background:#5bd47b"></span>complete</span>
+        <span><span class="legendDot" style="background:#f6c85f"></span>partial</span>
+        <span><span class="legendDot" style="background:#425168"></span>planned</span>
+        <span><span class="legendDot" style="background:#5fe4ff"></span>today</span>
+      </div>
+    </div>
+    <aside class="calendarSide" id="calendarSide"></aside>
+   </div>
+  </section>
+
+  <section class="tab" id="progress"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Measure</div><h2>Progress</h2></div>
+   <div class="grid">
+    <div class="card half">
+      <div class="eyebrow">Weekly check-in</div><h2>Update weight and monitor trends</h2><p class="small">Enter your current weight below and tap Add check-in; this keeps a dated weight history without overwriting earlier records.</p>
+      <div class="inputs">
+       <div><label>Date</label><input id="ciDate" type="date"></div><div><label>7-day avg kg</label><input id="ciWeight" type="number" step=".1"></div>
+       <div><label>Waist cm</label><input id="ciWaist" type="number" step=".1"></div><div><label>Adherence %</label><input id="ciAdherence" type="number"></div>
+       <div><label>Performance 1–5</label><input id="ciPerformance" type="number" min="1" max="5"></div><div><label>Sleep avg h</label><input id="ciSleep" type="number" step=".1"></div>
+      </div>
+      <div style="margin-top:12px"><button id="addCheckin">Add check-in</button></div><p id="coachNote" class="small"></p>
+    </div>
+    <div class="card half">
+      <div class="eyebrow">Adjustment engine</div><h2>Do not improvise</h2>
+      <div class="cue good"><b>−0.4% to −0.8%/week + waist down + strength stable:</b> change nothing.</div>
+      <div class="cue"><b>&lt;−0.25%/week for 2 weeks with ≥85% adherence:</b> −100–150 kcal/day or +1,500 steps/day.</div>
+      <div class="cue"><b>&gt;−1.0%/week + performance falling:</b> add ~150–200 kcal/day and audit recovery.</div>
+      <div class="cue"><b>Scale flat, waist down, performance stable:</b> change nothing. Recomposition may be occurring.</div>
+    </div>
+    <div class="card"><table id="checkinTable"><thead><tr><th>Date</th><th>Weight</th><th>Waist</th><th>Adherence</th><th>Performance</th><th>Sleep</th></tr></thead><tbody></tbody></table></div>
+   </div>
+  </section>
+
+  <section class="tab" id="settings"><div class="phoneSectionTitle mobileOnly"><div class="eyebrow">Control</div><h2>Settings</h2></div>
+   <div class="grid">
+    <div class="card half"><div class="eyebrow">Data</div><h2>Your browser is the database</h2><p>All entries are stored locally in this browser. No account, no cloud sync.</p><button class="secondary" id="resetData">Reset all data</button></div>
+    <div class="card half"><div class="eyebrow">Evidence & safety</div><h2>Principles, not mythology</h2><p>The training structure follows the 2026 ACSM resistance-training position stand: consistency first, major muscle groups at least twice weekly, higher weekly volume for hypertrophy, and no requirement to use failure or complicated periodization.</p><p class="source">Technique references cross-checked against ACE Fitness exercise-library movement patterns. This app retains the original local data, nutritional tracking and history keys. Public-domain movement photos are from <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a>. Supporting evidence: <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener">ACSM 2026 position stand</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/41343037/" target="_blank" rel="noopener">weekly training volume</a>, and <a href="https://pubmed.ncbi.nlm.nih.gov/35819335/" target="_blank" rel="noopener">overhead triceps extension study</a>. Your references: <a href="https://www.muscleandfitness.com/workout-plan/workouts/workout-routines/fat-busting-superset-workout-0/" target="_blank" rel="noopener">Muscle & Fitness supersets</a> and <a href="https://www.youtube.com/watch?v=EB8Iom51fdA" target="_blank" rel="noopener">ATHLEAN-X six-minute abs circuit</a> (optional finisher). This artifact is educational and is not individualized medical advice.</p></div>
+   </div>
+  </section>
+ </main>
+
+ <div class="footer">Marvel Transformation OS v7 • 30 Nov 2026–21 Feb 2027 • Built to reward execution, not obsession. Persistent pain, chest pain, fainting, unusual shortness of breath or other concerning symptoms warrant appropriate medical assessment.</div>
+</div>
+
+
+<nav class="mobileBottomNav" aria-label="Mobile navigation">
+ <button type="button" data-mobile-tab="today" class="active"><span class="navIcon">⚡</span>Today</button>
+ <button type="button" data-mobile-tab="training"><span class="navIcon">🏋️</span>Training</button>
+ <button type="button" data-mobile-tab="academy"><span class="navIcon">◎</span>Exercises</button>
+ <button type="button" data-mobile-tab="progress"><span class="navIcon">↗</span>Progress</button>
+ <button type="button" id="moreNavBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span class="navIcon">⋯</span>More</button>
+</nav>
+<div class="mobileMoreMenu" id="mobileMoreMenu" hidden>
+ <button type="button" data-more-tab="nutrition">Nutrition</button>
+ <button type="button" data-more-tab="recipes">Recipes</button>
+ <button type="button" data-more-tab="calendar">Calendar</button>
+ <button type="button" data-more-tab="settings">Settings</button>
+</div>
+
+<div class="modal" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modalPanel">
+  <div class="modalHeader"><h2 id="modalTitle">Exercise</h2><button class="close" id="closeModal">Close</button></div>
+  <div class="modalContent" id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const exercises = [
+{id:"incline",name:"Incline Dumbbell Press",cat:"Chest",pattern:"press",muscle:"Upper chest",sets:"3",reps:"6–10",rir:"2",secondary:"Front delts • triceps",setup:["Bench around 20–35°","Feet planted; upper back set against bench","Dumbbells start near upper chest with forearms near vertical"],steps:["Lower under control toward the upper-chest line","Keep shoulder blades stable; elbows slightly below shoulder line","Press up and slightly inward without banging dumbbells together"],cues:["Think: chest up, shoulders down","Use the deepest pain-free range you can control","2–3 sec lowering is a useful default; do not turn it into an exaggerated slow-motion rep"],mistakes:["Bench too steep, turning it into a shoulder press","Elbows flared straight out","Bouncing out of the bottom","Losing ribcage/shoulder position to chase load"]},
+{id:"pulldown",name:"Neutral-Grip Lat Pulldown",cat:"Back",pattern:"pull",muscle:"Lats",sets:"3",reps:"8–12",rir:"1–2",secondary:"Biceps • upper back",setup:["Thigh pad snug","Torso tall with slight natural lean","Start with shoulders elevated, arms long"],steps:["Initiate by drawing elbows toward your hips","Bring handle toward upper chest without turning it into a row","Control the return until lats are lengthened"],cues:["Elbows to pockets","Let the shoulder blades upwardly rotate at the top","Straps can help if grip limits your back work"],mistakes:["Yanking with body momentum","Pulling behind the neck","Stopping the eccentric short","Curling the handle instead of driving elbows"]},
+{id:"machinepress",name:"Machine Chest Press",cat:"Chest",pattern:"press",muscle:"Chest",sets:"2",reps:"8–12",rir:"1–2",secondary:"Triceps • front delts",setup:["Seat so handles line with mid chest","Back and head supported","Shoulder blades comfortably set"],steps:["Press through a smooth arc","Stop short of shrugging forward","Control back into a comfortable chest stretch"],cues:["Use the machine's stability to push close to failure safely","Keep wrists stacked","Make both sides move evenly"],mistakes:["Seat too low/high","Shoulders rolling forward hard","Half reps just to move more weight"]},
+{id:"row",name:"Chest-Supported Row",cat:"Back",pattern:"row",muscle:"Upper back",sets:"3",reps:"8–12",rir:"1–2",secondary:"Lats • rear delts • biceps",setup:["Chest firmly on pad","Arms long at start","Choose grip that lets elbows travel naturally"],steps:["Pull elbows back while chest stays glued to pad","Pause briefly when upper back is shortened","Reach forward under control without losing torso support"],cues:["No torso cheating needed","Drive elbows, not hands","Use straps if grip is the limiter"],mistakes:["Lifting chest off pad","Shrugging every rep","Cutting the stretch short"]},
+{id:"lateral",name:"Cable Lateral Raise",cat:"Shoulders",pattern:"lateral",muscle:"Side delts",sets:"4",reps:"12–20",rir:"0–1",secondary:"Supraspinatus",setup:["Low cable; stand slightly away from stack","Soft elbow, wrist neutral","Arm begins slightly across body if comfortable"],steps:["Raise arm in the scapular plane","Stop around shoulder height or where tension stays clean","Lower slowly until the delt is lengthened"],cues:["Lead with the elbow","Imagine moving the arm away, not lifting the hand","Keep traps quiet; lighter weight usually wins"],mistakes:["Shrugging","Swinging torso","Internally rotating aggressively ('pouring the jug')","Using load that turns it into a full-body movement"]},
+{id:"reardelt",name:"Rear-Delt Fly",cat:"Shoulders",pattern:"fly",muscle:"Rear delts",sets:"3",reps:"12–20",rir:"1",secondary:"Upper back",setup:["Chest supported if possible","Soft elbows","Arms slightly below shoulder height"],steps:["Sweep arms out and back","Keep range where rear delts stay loaded","Return slowly into stretch"],cues:["Think wide, not back","Do not pinch shoulder blades maximally","Light load, clean arc"],mistakes:["Turning it into a row","Over-retracting shoulder blades","Using momentum"]},
+{id:"triceps",name:"Cable Triceps Pressdown",cat:"Arms",pattern:"triceps",muscle:"Triceps",sets:"2–3",reps:"10–15",rir:"1",secondary:"",setup:["Elbows near sides","Neutral torso","Cable high"],steps:["Extend elbows until arms are straight","Pause without shoulder movement","Return until forearms pass roughly parallel if comfortable"],cues:["Upper arm stays quiet","Separate rope only if it feels natural","Smooth, not ballistic"],mistakes:["Shoulders pumping","Leaning bodyweight onto cable","Partial reps"]},
+{id:"curl",name:"Incline Dumbbell Curl",cat:"Arms",pattern:"curl",muscle:"Biceps",sets:"2–3",reps:"10–15",rir:"1",secondary:"Brachialis",setup:["Bench moderately inclined","Shoulders remain behind torso","Arms hang long"],steps:["Curl without letting shoulder roll forward","Squeeze near top","Lower fully and slowly"],cues:["Own the long-muscle position","Keep upper arm quiet","Do not chase a huge dumbbell"],mistakes:["Swinging","Shoulder flexion taking over","Skipping bottom range"]},
+{id:"squat",name:"Back Squat / Hack Squat",cat:"Legs",pattern:"squat",muscle:"Quads + glutes",sets:"3",reps:"5–8",rir:"2",secondary:"Adductors • trunk",setup:["Stable stance","Brace torso","Use depth you can control without pain"],steps:["Descend between/over the hips and knees together","Keep whole foot pressure","Drive upward while knees track with toes"],cues:["Hack squat is a great substitute if it gives you more stable quad loading","Depth is earned by control, not forced","Use safeties"],mistakes:["Collapsing inward at knees","Heels lifting unintentionally","Relaxing at the bottom","Adding load faster than depth/control"]},
+{id:"rdl",name:"Romanian Deadlift",cat:"Legs",pattern:"hinge",muscle:"Hamstrings + glutes",sets:"3",reps:"6–10",rir:"2",secondary:"Spinal erectors • grip",setup:["Bar/dumbbells close to thighs","Knees softly bent","Ribs stacked over pelvis"],steps:["Push hips backward while keeping weights close","Descend until hamstrings are strongly loaded without losing neutral control","Drive hips forward to stand; do not hyperextend"],cues:["Hips back, not bar down","Shins stay relatively vertical","Stop the descent when pelvis/spine position would change"],mistakes:["Turning it into a squat","Bar drifting forward","Rounding to reach the floor","Overextending at lockout"]},
+{id:"legpress",name:"Leg Press",cat:"Legs",pattern:"squat",muscle:"Quads + glutes",sets:"2",reps:"10–15",rir:"1–2",secondary:"Adductors",setup:["Feet stable on platform","Back/pelvis supported","Choose foot position that allows pain-free depth"],steps:["Lower sled under control","Keep knees tracking with toes","Press without aggressively locking knees"],cues:["Use the machine to train hard with low coordination cost","Deep controlled range beats tiny heavy reps"],mistakes:["Pelvis rolling off pad","Knees collapsing inward","Short ROM for ego load"]},
+{id:"legcurl",name:"Leg Curl",cat:"Legs",pattern:"curlleg",muscle:"Hamstrings",sets:"2–3",reps:"10–15",rir:"1",secondary:"",setup:["Machine joint aligned near knee joint","Pad secure above heel/ankle","Hips stable"],steps:["Curl through full comfortable range","Squeeze hamstrings","Return slowly"],cues:["Do not let hips lift","Control the stretched position"],mistakes:["Jerking the weight","Hips leaving pad","Dropping eccentric"]},
+{id:"calf",name:"Standing / Seated Calf Raise",cat:"Legs",pattern:"calf",muscle:"Calves",sets:"3",reps:"8–15",rir:"1",secondary:"",setup:["Ball of foot secure","Full ankle motion available","Knee position depends on variation"],steps:["Descend into controlled stretch","Rise as high as you can without rolling ankle","Brief squeeze, then repeat"],cues:["Pause the bottom instead of bouncing","Full ROM matters more than stack weight"],mistakes:["Bouncing Achilles","Tiny reps","Ankles collapsing outward"]},
+{id:"abs",name:"Hanging Knee Raise / Cable Crunch",cat:"Core",pattern:"abs",muscle:"Abs",sets:"3",reps:"8–15",rir:"clean",secondary:"Hip flexors (raise)",setup:["Choose variation you can control","Start ribs stacked","Avoid momentum"],steps:["Shorten trunk/pelvis toward each other","Pause","Return without swinging"],cues:["Make the abs move the pelvis/ribcage","Exhale through the contraction"],mistakes:["Swinging legs","Only flexing hips","Yanking neck on crunches"]},
+{id:"ohp",name:"Overhead Press",cat:"Shoulders",pattern:"pressup",muscle:"Front/side delts",sets:"3",reps:"5–8",rir:"2",secondary:"Triceps • upper chest",setup:["Feet stable","Glutes and trunk braced","Forearms vertical under implement"],steps:["Press overhead while allowing shoulder blades to rotate","Finish with arms overhead without excessive lumbar extension","Lower under control"],cues:["Ribs down","Move head naturally around bar path","Use seated/machine version if it lets shoulders work harder with less fatigue"],mistakes:["Turning it into standing incline bench via back arch","Wrists folded back","Stopping before overhead position without reason"]},
+{id:"onearmrow",name:"1-Arm Cable Row",cat:"Back",pattern:"row",muscle:"Lats + upper back",sets:"2",reps:"10–15",rir:"1",secondary:"Biceps",setup:["Stable split/parallel stance","Allow reach at start","Cable around lower-rib height"],steps:["Row elbow toward hip/rib","Rotate minimally only if intentional","Reach forward again under control"],cues:["Let the lat lengthen","Keep torso from becoming the prime mover"],mistakes:["Twisting aggressively","Shrugging","No reach at start"]},
+{id:"overheadtri",name:"Overhead Cable Triceps Extension",cat:"Arms",pattern:"tricepsup",muscle:"Triceps long head",sets:"3",reps:"10–15",rir:"1",secondary:"",setup:["Cable behind/above","Upper arms aimed forward/up","Stable torso"],steps:["Let elbows flex into deep comfortable stretch","Extend elbows","Keep shoulders mostly fixed"],cues:["Long-head biased by overhead shoulder position","Use cable for smooth resistance"],mistakes:["Elbows wandering excessively","Back arching","Shortened stretch"]},
+{id:"ezcurl",name:"EZ-Bar / Cable Curl",cat:"Arms",pattern:"curl",muscle:"Biceps",sets:"3",reps:"8–12",rir:"1",secondary:"Brachialis",setup:["Stable stance","Upper arms near torso","Comfortable grip"],steps:["Curl smoothly","Pause near top","Lower until elbows extend"],cues:["If wrists dislike EZ-bar, use cable","Progress reps before load"],mistakes:["Hip drive","Shoulders rolling forward","Half reps"]},
+{id:"hipthrust",name:"Trap-Bar Deadlift / Hip Thrust",cat:"Legs",pattern:"hinge",muscle:"Glutes",sets:"3",reps:"5–8",rir:"2",secondary:"Hamstrings • quads",setup:["Use trap bar if deadlifting; stable bench if thrusting","Brace before load","Feet positioned for strong mid-foot drive"],steps:["Extend hips under control","Finish tall without leaning backward","Lower with tension"],cues:["Choose the variation you can progress without back irritation","Glutes finish the rep, lumbar spine does not"],mistakes:["Hyperextending lumbar spine","Rushing setup","Losing foot pressure"]},
+{id:"bulgarian",name:"Bulgarian Split Squat",cat:"Legs",pattern:"split",muscle:"Quads + glutes",sets:"3",reps:"8–12/leg",rir:"1–2",secondary:"Adductors",setup:["Rear foot supported comfortably","Front foot far enough for balance","Hold support if balance limits loading"],steps:["Descend mostly straight down","Front knee tracks with toes","Drive through front foot"],cues:["Using a hand for balance is not cheating; it can improve target-muscle loading","Slight torso lean can bias glute; more upright can bias quad"],mistakes:["Balance becoming the exercise","Pushing hard from rear leg","Front foot too close causing discomfort"]},
+{id:"legext",name:"Leg Extension",cat:"Legs",pattern:"extendleg",muscle:"Quads",sets:"2",reps:"12–15",rir:"1",secondary:"",setup:["Machine knee pivot aligned with knee","Pad above ankle","Back supported"],steps:["Extend knee smoothly","Squeeze quads","Lower fully under control"],cues:["Great low-skill quad volume","Use pain-free range"],mistakes:["Kicking explosively","Dropping eccentric","Seat setup misaligned"]},
+{id:"abwheel",name:"Ab Wheel / Cable Crunch",cat:"Core",pattern:"abs",muscle:"Abs",sets:"3",reps:"8–15",rir:"clean",secondary:"Lats / hip flexors depending variation",setup:["Start with shorter range","Brace glutes","Ribs down"],steps:["Extend only as far as trunk stays controlled","Pull back by flexing trunk and shoulders together","Progress range slowly"],cues:["Anti-extension first","A shorter clean rollout beats a long sagging one"],mistakes:["Low back sag","Hips staying behind on return","Going too far too soon"]}
+];
+
+
+const exerciseVisuals = {
+ "incline":{photo:"https://cdn.mos.cms.futurecdn.net/NcbcPHRL6APZzqBje9SBaH.jpg",equipment:"Incline bench + 2 dumbbells",recognize:"Lie back on a sloped bench and press two dumbbells above the upper chest.",feel:"Upper chest",avoid:"Mostly front shoulder",view:"side/front"},
+ "pulldown":{photo:"https://honehealth.com/wp-content/uploads/2024/04/neutral_grip_pulldown_inline_1.webp",equipment:"Lat-pulldown machine + neutral handle",recognize:"Sit under a high cable and pull the handle from overhead toward your upper chest.",feel:"Sides of your back / lats",avoid:"Only biceps and forearms",view:"rear"},
+ "machinepress":{photo:"https://imgr1.menshealth.de/Brustpresse-inlineImageCOdc-3924ed50-45129.jpg",equipment:"Seated chest-press machine",recognize:"Sit against a back pad and push two handles straight forward.",feel:"Chest",avoid:"Front shoulder taking over",view:"front"},
+ "row":{photo:"https://www.decathlon.vn/blog/wp-content/uploads/2025/04/chest-supported-dumbbell-row-mot-trong-cac-bai-tap-lung-xo.jpg",equipment:"Incline bench + 2 dumbbells",recognize:"Lie chest-down on an incline bench and pull dumbbells toward your ribs.",feel:"Mid/upper back",avoid:"Lower back or swinging",view:"rear"},
+ "lateral":{photo:"https://cdn.shopify.com/s/files/1/1214/7132/files/mt-cable-lateral-raise-900x675_05489ca8-5457-451c-a109-c173f4409a85.jpg?v=1707499502",equipment:"Low cable + single handle",recognize:"Stand beside a low cable and raise one arm out to the side.",feel:"Outside cap of shoulder",avoid:"Neck/traps",view:"front"},
+ "reardelt":{photo:"https://i.pinimg.com/originals/a4/72/ce/a472ce7c227f8b991b591becc4e55622.png",equipment:"2 dumbbells or reverse-fly machine",recognize:"Hinge or use chest support and sweep the arms outward.",feel:"Back of shoulders",avoid:"Turning it into a heavy row",view:"rear"},
+ "triceps":{photo:"https://www.central.co.jp/club/futamatagawa/f_guide/f_guide_img_s_37836.jpg",equipment:"High cable + rope/bar",recognize:"Stand at a cable tower and straighten your elbows down toward your thighs.",feel:"Back of upper arm",avoid:"Shoulders moving",view:"rear"},
+ "curl":{photo:"https://premiersportsplex.com/wp-content/uploads/2018/04/incline-dumbbell-curl.jpg",equipment:"Incline bench + 2 dumbbells",recognize:"Sit reclined with arms hanging behind the torso and curl the dumbbells.",feel:"Front of upper arm / biceps",avoid:"Front shoulder",view:"front"},
+ "squat":{equipment:"Squat rack OR hack-squat machine",recognize:"Bar across upper back, squat down and stand — or use the guided hack-squat sled.",feel:"Quads + glutes",avoid:"Low back doing the work",view:"front"},
+ "rdl":{photo:"https://stage.bodybuildingmealplan.com/wp-content/uploads/Romanian-Deadlift-Form-Tips.jpg",equipment:"Barbell or 2 dumbbells",recognize:"Stand tall, push hips backward while the weight slides close down the thighs.",feel:"Hamstring stretch + glutes",avoid:"Low-back stretch",view:"rear"},
+ "legpress":{photo:"https://gravitus.com/content/images/2025/03/seated-leg-press-exercise.jpg",equipment:"Leg-press machine",recognize:"Sit/recline in a sled machine and push the large foot platform away.",feel:"Quads + glutes",avoid:"Pelvis rolling off pad",view:"front"},
+ "legcurl":{photo:"https://www.gymbeginner.hk/wp-content/uploads/2014/05/StrongerLegs-SeatedLegCurl.jpg",equipment:"Seated or lying leg-curl machine",recognize:"Machine pad sits behind the lower leg; bend the knee to pull the pad back/down.",feel:"Back of thighs / hamstrings",avoid:"Calves cramping or hips lifting",view:"rear"},
+ "calf":{photo:"https://image.slideserve.com/205662/standing-calf-heel-raise-machine-l.jpg",equipment:"Calf-raise machine or leg-press platform",recognize:"Keep knees mostly fixed and raise/lower your heels through the ankle.",feel:"Calves",avoid:"Bouncing through Achilles",view:"rear"},
+ "abs":{photo:"https://cdn.athlemove.com/0f59067b-99c9-4bb9-bf0f-d124f3a41512.webp",equipment:"Pull-up bar OR cable stack",recognize:"Hang from a bar and bring knees toward chest, or crunch a high cable.",feel:"Abdominals",avoid:"Only hip flexors",view:"front"},
+ "ohp":{photo:"https://www.mensjournal.com/.image/w_1200%2Ch_630%2Cg_auto%2Cc_fill/MTk2MTM2OTEwMjczNzE3NzY1/should-i-do-the-overhead-press.jpg",equipment:"Barbell, dumbbells, or shoulder-press machine",recognize:"Press the weight vertically from shoulder height to overhead.",feel:"Shoulders + triceps",avoid:"Low back from excessive arch",view:"front"},
+ "onearmrow":{equipment:"Cable stack + single handle",recognize:"Face a cable, reach one arm forward, then pull the elbow toward your hip/ribs.",feel:"Lat on the working side",avoid:"Torso twisting",view:"rear"},
+ "overheadtri":{photo:"https://cdn.mos.cms.futurecdn.net/4aaRpifcAyYWehQ3xfwPD8.jpg",equipment:"Cable stack + rope",recognize:"Face away from a cable with the rope behind your head; straighten the elbows forward/up.",feel:"Long head of triceps",avoid:"Low back arch",view:"rear"},
+ "ezcurl":{photo:"https://storage.googleapis.com/dfpubpirzacvxe/ez-curl-bar-bicep-exercises.jpg",equipment:"EZ curl bar or low cable",recognize:"Stand tall and curl the bar from thighs toward chest.",feel:"Biceps",avoid:"Hip swing",view:"front"},
+ "hipthrust":{photo:"https://i.pinimg.com/originals/57/4f/96/574f9609110c4dcb560394a6d2de0b8e.jpg",equipment:"Bench + barbell OR hip-thrust machine",recognize:"Upper back on bench; drive hips from low position to a flat tabletop.",feel:"Glutes",avoid:"Low back",view:"rear"},
+ "bulgarian":{equipment:"Bench + dumbbells",recognize:"One rear foot rests on a bench while the front leg performs a deep split squat.",feel:"Front-leg quad + glute",avoid:"Rear leg doing the work",view:"front"},
+ "legext":{photo:"https://www.fitnesslove.net/wp0901/wp-content/uploads/2020/10/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-10.png",equipment:"Leg-extension machine",recognize:"Sit with a roller across the lower shins and straighten your knees.",feel:"Front of thighs / quads",avoid:"Kicking with momentum",view:"front"},
+ "abwheel":{photo:"https://www.corpomachine.com/Files/48757/Img/24/atx-ab-wheel-pro-0003-zoom.jpg",equipment:"Ab wheel + floor mat",recognize:"Kneel holding a small wheel, roll forward, then pull back without letting the low back sag.",feel:"Abs bracing hard",avoid:"Low back",view:"front"}
+};
+
+
+/* v7 upper-body emphasis: append specialist catalog while preserving v6 exercise IDs and logged history. */
+exercises.push(...[{"id": "lowfly", "name": "Low-to-High Cable Fly", "cat": "Chest", "pattern": "fly", "muscle": "Upper chest", "sets": "2", "reps": "12–15", "rir": "1–2", "secondary": "", "setup": ["Set two low handles, stagger stance; slight bend in elbows", "Use a position that keeps your joints comfortable"], "steps": ["Sweep hands up and inward toward upper chest; return under control", "Control the return; stop the set if form changes"], "cues": ["Maintain a mild chest stretch; do not shrug", "Progress repetitions before increasing resistance"], "mistakes": ["Raising shoulders or bending elbows into a press", "Moving more weight by sacrificing your range of motion"]}, {"id": "bench", "name": "Flat Barbell Bench Press", "cat": "Chest", "pattern": "press", "muscle": "Mid chest", "sets": "3", "reps": "5–8", "rir": "2", "secondary": "", "setup": ["Feet planted; upper back stable; use a spotter or safeties", "Use a position that keeps your joints comfortable"], "steps": ["Lower to a repeatable chest touch; press up over shoulders", "Control the return; stop the set if form changes"], "cues": ["Keep 1–2 clean reps in reserve; increase reps before weight", "Progress repetitions before increasing resistance"], "mistakes": ["Bouncing, lifting hips, unstable shoulder position", "Moving more weight by sacrificing your range of motion"]}, {"id": "pullup", "name": "Pull-Up / Assisted Pull-Up", "cat": "Back", "pattern": "pull", "muscle": "Lat width", "sets": "3", "reps": "6–10", "rir": "1–2", "secondary": "", "setup": ["Hands slightly wider than shoulders; choose assistance for full ROM", "Use a position that keeps your joints comfortable"], "steps": ["Pull elbows down toward ribs; lower until arms reach overhead", "Control the return; stop the set if form changes"], "cues": ["Use assistance to preserve clean form; progress assistance down", "Progress repetitions before increasing resistance"], "mistakes": ["Kipping, craning neck, half reps", "Moving more weight by sacrificing your range of motion"]}, {"id": "tbar", "name": "Chest-Supported T-Bar Row", "cat": "Back", "pattern": "row", "muscle": "Mid-back thickness", "sets": "3", "reps": "8–12", "rir": "1–2", "secondary": "", "setup": ["Chest against the pad; handle starts ahead of body", "Use a position that keeps your joints comfortable"], "steps": ["Pull elbows back and out slightly; fully reach forward on return", "Control the return; stop the set if form changes"], "cues": ["Control torso contact; pause when upper back contracts", "Progress repetitions before increasing resistance"], "mistakes": ["Using lower back or shrugging weight", "Moving more weight by sacrificing your range of motion"]}, {"id": "singlelat", "name": "Single-Arm Cable Lat Pulldown", "cat": "Back", "pattern": "pull", "muscle": "Lower lats", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Kneel or sit facing high cable; one arm reaching overhead", "Use a position that keeps your joints comfortable"], "steps": ["Draw elbow down toward hip with minimal torso rotation", "Control the return; stop the set if form changes"], "cues": ["Let shoulder elevate at top; elbow drives movement", "Progress repetitions before increasing resistance"], "mistakes": ["Turning the movement into a biceps curl", "Moving more weight by sacrificing your range of motion"]}, {"id": "revpec", "name": "Reverse Pec Deck", "cat": "Shoulders", "pattern": "fly", "muscle": "Rear delts", "sets": "3", "reps": "12–20", "rir": "1", "secondary": "", "setup": ["Chest against pad; handles at shoulder height", "Use a position that keeps your joints comfortable"], "steps": ["Open arms wide with slight elbow bend; return slowly", "Control the return; stop the set if form changes"], "cues": ["Work rear delts, not traps; comfortable shoulder path", "Progress repetitions before increasing resistance"], "mistakes": ["Jerked reps or excessive scapular retraction", "Moving more weight by sacrificing your range of motion"]}, {"id": "preacher", "name": "Preacher Curl", "cat": "Arms", "pattern": "curl", "muscle": "Biceps", "sets": "3", "reps": "8–12", "rir": "1–2", "secondary": "", "setup": ["Armpits on pad; wrists stacked; controlled bottom", "Use a position that keeps your joints comfortable"], "steps": ["Curl without lifting arms from pad; lower to comfortable extension", "Control the return; stop the set if form changes"], "cues": ["Prioritize the biceps stretch at the bottom", "Progress repetitions before increasing resistance"], "mistakes": ["Bouncing at full extension or shoulder movement", "Moving more weight by sacrificing your range of motion"]}, {"id": "bayes", "name": "Bayesian Cable Curl", "cat": "Arms", "pattern": "curl", "muscle": "Biceps long head", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Stand slightly forward of low pulley; upper arm gently behind torso", "Use a position that keeps your joints comfortable"], "steps": ["Curl while keeping upper arm behind your body; lower fully", "Control the return; stop the set if form changes"], "cues": ["Long-range cable tension; start very light", "Progress repetitions before increasing resistance"], "mistakes": ["Upper arm drifting forward or torso swinging", "Moving more weight by sacrificing your range of motion"]}, {"id": "crunch", "name": "Kneeling Cable Crunch", "cat": "Core", "pattern": "abs", "muscle": "Rectus abdominis", "sets": "3", "reps": "10–15", "rir": "1–2", "secondary": "", "setup": ["Kneel at high pulley; hold rope near temples; hips stable", "Use a position that keeps your joints comfortable"], "steps": ["Curl ribs toward pelvis rather than hinging hips", "Control the return; stop the set if form changes"], "cues": ["Exhale at peak; use an intentional spinal curl", "Progress repetitions before increasing resistance"], "mistakes": ["Pulling with arms or only bending hips", "Moving more weight by sacrificing your range of motion"]}, {"id": "deadbug", "name": "Dead Bug", "cat": "Core", "pattern": "abs", "muscle": "Deep core / bracing", "sets": "2", "reps": "8–12/side", "rir": "clean", "secondary": "", "setup": ["Lie supine with knees and hips 90°; lower back gently braced", "Use a position that keeps your joints comfortable"], "steps": ["Reach opposite arm and leg away without rib flare; return", "Control the return; stop the set if form changes"], "cues": ["Slow, breathing-controlled anti-extension", "Progress repetitions before increasing resistance"], "mistakes": ["Lower back arching", "Moving more weight by sacrificing your range of motion"]}, {"id": "seatedohp", "name": "Seated Dumbbell Shoulder Press", "cat": "Shoulders", "pattern": "pressup", "muscle": "Front/side delts", "sets": "3", "reps": "6–10", "rir": "1–2", "secondary": "", "setup": ["Bench almost upright; palms comfortable; feet secure", "Use a position that keeps your joints comfortable"], "steps": ["Press overhead; lower until comfortable shoulder depth", "Control the return; stop the set if form changes"], "cues": ["Do not flare ribs; use smooth overhead arc", "Progress repetitions before increasing resistance"], "mistakes": ["Overarching lower back or clashing dumbbells", "Moving more weight by sacrificing your range of motion"]}, {"id": "seatedlateral", "name": "Seated Dumbbell Lateral Raise", "cat": "Shoulders", "pattern": "lateral", "muscle": "Side delts", "sets": "3", "reps": "12–20", "rir": "0–2", "secondary": "", "setup": ["Sit tall; arms near hips, elbows softly bent", "Use a position that keeps your joints comfortable"], "steps": ["Lead elbows out to sides toward shoulder height; lower slowly", "Control the return; stop the set if form changes"], "cues": ["Use modest loads to keep tension on delts", "Progress repetitions before increasing resistance"], "mistakes": ["Shrugging, swinging, palms aggressively turned down", "Moving more weight by sacrificing your range of motion"]}, {"id": "cablerear", "name": "Cable Rear-Delt Fly", "cat": "Shoulders", "pattern": "fly", "muscle": "Rear delts", "sets": "2", "reps": "12–20", "rir": "1", "secondary": "", "setup": ["Handles about shoulder height; step back into steady stance", "Use a position that keeps your joints comfortable"], "steps": ["Open arms out and back with soft elbows; return deliberately", "Control the return; stop the set if form changes"], "cues": ["Move upper arms wide rather than pinching traps", "Progress repetitions before increasing resistance"], "mistakes": ["Turning it into a row", "Moving more weight by sacrificing your range of motion"]}, {"id": "facepull", "name": "Rope Face Pull", "cat": "Shoulders", "pattern": "row", "muscle": "Rear delts / external rotators", "sets": "2", "reps": "12–20", "rir": "1–2", "secondary": "", "setup": ["Rope set at eye level; shoulders relaxed", "Use a position that keeps your joints comfortable"], "steps": ["Pull rope toward eyes while separating hands; control forward reach", "Control the return; stop the set if form changes"], "cues": ["Avoid forcing end-range; think elbows apart", "Progress repetitions before increasing resistance"], "mistakes": ["Leaning back to move weight or shrugging", "Moving more weight by sacrificing your range of motion"]}, {"id": "crosshammer", "name": "Cross-Body Hammer Curl", "cat": "Arms", "pattern": "curl", "muscle": "Brachialis / brachioradialis", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Stand upright; neutral grip; elbows by torso", "Use a position that keeps your joints comfortable"], "steps": ["Curl dumbbell toward opposite chest without swinging", "Control the return; stop the set if form changes"], "cues": ["Keep wrists neutral; alternate sides cleanly", "Progress repetitions before increasing resistance"], "mistakes": ["Hips thrusting or elbows racing forward", "Moving more weight by sacrificing your range of motion"]}, {"id": "revpress", "name": "Reverse-Grip Cable Pressdown", "cat": "Arms", "pattern": "triceps", "muscle": "Triceps", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Underhand grip; elbows anchored near ribs", "Use a position that keeps your joints comfortable"], "steps": ["Extend elbows fully; control the return", "Control the return; stop the set if form changes"], "cues": ["Reduce load for wrist comfort and stable shoulders", "Progress repetitions before increasing resistance"], "mistakes": ["Moving the upper arms or bending wrists", "Moving more weight by sacrificing your range of motion"]}, {"id": "skull", "name": "EZ-Bar Skullcrusher", "cat": "Arms", "pattern": "tricepsup", "muscle": "Triceps", "sets": "2", "reps": "8–12", "rir": "1–2", "secondary": "", "setup": ["Lie on bench; upper arms inclined back slightly", "Use a position that keeps your joints comfortable"], "steps": ["Flex elbows to bring bar behind forehead; extend smoothly", "Control the return; stop the set if form changes"], "cues": ["Keep shoulders steady; leave joint-friendly range", "Progress repetitions before increasing resistance"], "mistakes": ["Dropping bar quickly or elbow flare", "Moving more weight by sacrificing your range of motion"]}, {"id": "hanging", "name": "Hanging Leg Raise (bent knee option)", "cat": "Core", "pattern": "abs", "muscle": "Lower abdominal region / pelvic control", "sets": "2", "reps": "8–15", "rir": "clean", "secondary": "", "setup": ["Hang with steady shoulders; start with bent knees if needed", "Use a position that keeps your joints comfortable"], "steps": ["Roll pelvis upward as knees/legs rise; lower slowly", "Control the return; stop the set if form changes"], "cues": ["Stop swinging before next rep", "Progress repetitions before increasing resistance"], "mistakes": ["Only hip flexion without posterior pelvic tilt", "Moving more weight by sacrificing your range of motion"]}, {"id": "pallof", "name": "Pallof Press", "cat": "Core", "pattern": "abs", "muscle": "Obliques / anti-rotation", "sets": "2", "reps": "10–12/side", "rir": "clean", "secondary": "", "setup": ["Stand side-on to cable with stable feet", "Use a position that keeps your joints comfortable"], "steps": ["Press hands away from sternum and resist trunk rotation", "Control the return; stop the set if form changes"], "cues": ["Exhale, keep sternum stacked over pelvis", "Progress repetitions before increasing resistance"], "mistakes": ["Twisting toward cable or shrugging", "Moving more weight by sacrificing your range of motion"]}, {"id": "woodchop", "name": "Cable Wood Chop", "cat": "Core", "pattern": "abs", "muscle": "Obliques / rotation", "sets": "2", "reps": "10–12/side", "rir": "clean", "secondary": "", "setup": ["Stand stable, hands on cable handle above/outside shoulder", "Use a position that keeps your joints comfortable"], "steps": ["Rotate through torso and controlled hips toward opposite hip", "Control the return; stop the set if form changes"], "cues": ["Keep arms as transmission, not main engine", "Progress repetitions before increasing resistance"], "mistakes": ["Whipping low back with excessive load", "Moving more weight by sacrificing your range of motion"]}, {"id": "straightpull", "name": "Straight-Arm Cable Pulldown", "cat": "Back", "pattern": "pull", "muscle": "Lats", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Hinge slightly with arms reaching overhead", "Use a position that keeps your joints comfortable"], "steps": ["Sweep arms down toward hips while elbows remain softly bent", "Control the return; stop the set if form changes"], "cues": ["Feel lats lengthen at the top", "Progress repetitions before increasing resistance"], "mistakes": ["Turning it into triceps pressdown", "Moving more weight by sacrificing your range of motion"]}, {"id": "smithincline", "name": "Smith Machine Incline Press", "cat": "Chest", "pattern": "press", "muscle": "Upper chest", "sets": "2", "reps": "8–12", "rir": "1–2", "secondary": "", "setup": ["Bench slope mild; bar lowers toward upper chest", "Use a position that keeps your joints comfortable"], "steps": ["Press without shoulder rolling; controlled eccentric", "Control the return; stop the set if form changes"], "cues": ["Use safe stops; do not force shoulder position", "Progress repetitions before increasing resistance"], "mistakes": ["Bench too steep or elbows flared straight out", "Moving more weight by sacrificing your range of motion"]}, {"id": "ropehammer", "name": "Rope Hammer Curl", "cat": "Arms", "pattern": "curl", "muscle": "Brachialis / forearms", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Neutral grip; shoulders stacked; cable low", "Use a position that keeps your joints comfortable"], "steps": ["Curl both rope ends while elbows stay stable", "Control the return; stop the set if form changes"], "cues": ["Spread rope gently at top only if comfortable", "Progress repetitions before increasing resistance"], "mistakes": ["Using torso momentum", "Moving more weight by sacrificing your range of motion"]}, {"id": "spider", "name": "Spider Curl", "cat": "Arms", "pattern": "curl", "muscle": "Biceps", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Chest-down on incline bench, arms hanging forward", "Use a position that keeps your joints comfortable"], "steps": ["Curl with upper arms largely still; lower smoothly", "Control the return; stop the set if form changes"], "cues": ["Keep strict tension and moderate load", "Progress repetitions before increasing resistance"], "mistakes": ["Shoulders swinging or losing contact with bench", "Moving more weight by sacrificing your range of motion"]}, {"id": "reversecurl", "name": "Reverse Cable Curl", "cat": "Arms", "pattern": "curl", "muscle": "Brachioradialis / forearms", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Overhand grip and straight wrists; elbows by sides", "Use a position that keeps your joints comfortable"], "steps": ["Curl to comfortable height and lower controlled", "Control the return; stop the set if form changes"], "cues": ["Use a manageable load, no wrist pain", "Progress repetitions before increasing resistance"], "mistakes": ["Extending wrists or torso swing", "Moving more weight by sacrificing your range of motion"]}, {"id": "closepull", "name": "Close-Grip Lat Pulldown", "cat": "Back", "pattern": "pull", "muscle": "Lats", "sets": "2", "reps": "8–12", "rir": "1", "secondary": "", "setup": ["Sit with thigh pad secure; hands neutral and close", "Use a position that keeps your joints comfortable"], "steps": ["Drive elbows down to sides; return fully upward", "Control the return; stop the set if form changes"], "cues": ["Avoid excessive torso lean", "Progress repetitions before increasing resistance"], "mistakes": ["Pulling with momentum or behind neck", "Moving more weight by sacrificing your range of motion"]}, {"id": "machineincline", "name": "Converging Incline Chest Press", "cat": "Chest", "pattern": "press", "muscle": "Upper chest", "sets": "2", "reps": "8–12", "rir": "1", "secondary": "", "setup": ["Adjust seat so grips align with upper chest", "Use a position that keeps your joints comfortable"], "steps": ["Press to comfortable reach; lower into chest stretch", "Control the return; stop the set if form changes"], "cues": ["Keep shoulders comfortable and symmetrical", "Progress repetitions before increasing resistance"], "mistakes": ["Shrugging or overly shortened reps", "Moving more weight by sacrificing your range of motion"]}, {"id": "reversecrunch", "name": "Reverse Crunch", "cat": "Core", "pattern": "abs", "muscle": "Rectus abdominis / pelvic tuck", "sets": "2", "reps": "12–20", "rir": "clean", "secondary": "", "setup": ["Lie supine, knees bent and legs lifted", "Use a position that keeps your joints comfortable"], "steps": ["Curl tailbone off floor with abs; lower without swinging", "Control the return; stop the set if form changes"], "cues": ["Small controlled pelvic roll, not a leg swing", "Progress repetitions before increasing resistance"], "mistakes": ["Flinging knees or using momentum", "Moving more weight by sacrificing your range of motion"]}, {"id": "rowcable", "name": "Seated Cable Row", "cat": "Back", "pattern": "row", "muscle": "Mid-back / lats", "sets": "3", "reps": "8–12", "rir": "1–2", "secondary": "", "setup": ["Feet braced, tall torso, hands forward", "Use a position that keeps your joints comfortable"], "steps": ["Pull handle toward lower ribs; reach forward under control", "Control the return; stop the set if form changes"], "cues": ["Use elbow movement without torso jerking", "Progress repetitions before increasing resistance"], "mistakes": ["Overreaching by collapsing lower back", "Moving more weight by sacrificing your range of motion"]}, {"id": "farmer", "name": "Farmer Carry", "cat": "Core", "pattern": "abs", "muscle": "Core bracing / grip / traps", "sets": "2", "reps": "30–45s", "rir": "clean", "secondary": "", "setup": ["Stand tall holding heavy dumbbells at sides", "Use a position that keeps your joints comfortable"], "steps": ["Walk with short controlled steps, torso tall", "Control the return; stop the set if form changes"], "cues": ["Breathe behind a firm brace; shoulders level", "Progress repetitions before increasing resistance"], "mistakes": ["Leaning or rushing gait", "Moving more weight by sacrificing your range of motion"]}, {"id": "legsmith", "name": "Supported Split Squat", "cat": "Legs", "pattern": "split", "muscle": "Quads / glutes", "sets": "2", "reps": "8–12/leg", "rir": "2", "secondary": "", "setup": ["Hold a rail with one hand; split stance", "Use a position that keeps your joints comfortable"], "steps": ["Descend straight down with front heel grounded", "Control the return; stop the set if form changes"], "cues": ["Use support so balance does not limit leg tension", "Progress repetitions before increasing resistance"], "mistakes": ["Pushing off rear foot", "Moving more weight by sacrificing your range of motion"]}, {"id": "hamcurl", "name": "Seated Leg Curl", "cat": "Legs", "pattern": "curlleg", "muscle": "Hamstrings", "sets": "2", "reps": "10–15", "rir": "1–2", "secondary": "", "setup": ["Align knee with pivot, pad snug on ankles", "Use a position that keeps your joints comfortable"], "steps": ["Curl heels back under seat and return controlled", "Control the return; stop the set if form changes"], "cues": ["Keep hips anchored and knee position steady", "Progress repetitions before increasing resistance"], "mistakes": ["Jerking weight or bouncing at stretch", "Moving more weight by sacrificing your range of motion"]}, {"id": "abroll", "name": "Ab Wheel Rollout", "cat": "Core", "pattern": "abs", "muscle": "Anti-extension core", "sets": "2", "reps": "6–12", "rir": "clean", "secondary": "", "setup": ["Start kneeling with ribs tucked and glutes braced", "Use a position that keeps your joints comfortable"], "steps": ["Roll forward only as far as you can keep neutral lumbar posture", "Control the return; stop the set if form changes"], "cues": ["Short range with control is progress", "Progress repetitions before increasing resistance"], "mistakes": ["Lower back sagging or hips snapping back", "Moving more weight by sacrificing your range of motion"]}, {"id": "cableinclinefly", "name": "Incline Cable Fly", "cat": "Chest", "pattern": "fly", "muscle": "Upper chest", "sets": "2", "reps": "12–15", "rir": "1", "secondary": "", "setup": ["Incline bench within cable station, handles start wide", "Use a position that keeps your joints comfortable"], "steps": ["Sweep arms together above upper chest; return until stretch is controlled", "Control the return; stop the set if form changes"], "cues": ["Keep elbow angle mostly constant", "Progress repetitions before increasing resistance"], "mistakes": ["Turning into a press or excessive bottom stretch", "Moving more weight by sacrificing your range of motion"]}, {"id": "machinepreacher", "name": "Machine Preacher Curl", "cat": "Arms", "pattern": "curl", "muscle": "Biceps", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Adjust pad so elbows sit at intended pivot", "Use a position that keeps your joints comfortable"], "steps": ["Curl slowly and lower under control", "Control the return; stop the set if form changes"], "cues": ["Use the machine stability to keep elbows still", "Progress repetitions before increasing resistance"], "mistakes": ["Slamming weight or bouncing at bottom", "Moving more weight by sacrificing your range of motion"]}, {"id": "highcurl", "name": "High Cable Curl", "cat": "Arms", "pattern": "curl", "muscle": "Biceps peak tension", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Handles near shoulder height, arms out", "Use a position that keeps your joints comfortable"], "steps": ["Curl hands toward temples while upper arms stay lifted", "Control the return; stop the set if form changes"], "cues": ["Light load; prioritize elbow flexion", "Progress repetitions before increasing resistance"], "mistakes": ["Pulling torso forward or shoulders taking over", "Moving more weight by sacrificing your range of motion"]}, {"id": "ropeover", "name": "Rope Overhead Triceps Extension", "cat": "Arms", "pattern": "tricepsup", "muscle": "Long-head triceps", "sets": "3", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Face away from pulley; elbows point forward/up", "Use a position that keeps your joints comfortable"], "steps": ["Bend elbows to comfortable stretch; extend fully", "Control the return; stop the set if form changes"], "cues": ["Overhead position stretches triceps long head", "Progress repetitions before increasing resistance"], "mistakes": ["Hyperextending back or elbows drifting wildly", "Moving more weight by sacrificing your range of motion"]}, {"id": "cablelyingtri", "name": "Lying Cable Triceps Extension", "cat": "Arms", "pattern": "tricepsup", "muscle": "Triceps", "sets": "2", "reps": "10–15", "rir": "1", "secondary": "", "setup": ["Lie on bench with cable running behind head", "Use a position that keeps your joints comfortable"], "steps": ["Flex at elbows then extend without swinging upper arms", "Control the return; stop the set if form changes"], "cues": ["Constant cable tension; keep shoulders relaxed", "Progress repetitions before increasing resistance"], "mistakes": ["Rushing reps or twisting wrists", "Moving more weight by sacrificing your range of motion"]}]);
+Object.keys({"lowfly": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg", "equipment": "Cable crossover", "recognize": "Low-to-High Cable Fly — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "bench": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg", "equipment": "Bench + barbell + safeties", "recognize": "Flat Barbell Bench Press — reference image shows the equipment and movement.", "feel": "Mid chest", "avoid": "joint discomfort or body swing", "view": "front"}, "pullup": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg", "equipment": "Pull-up bar or assisted machine", "recognize": "Pull-Up / Assisted Pull-Up — reference image shows the equipment and movement.", "feel": "Lat width", "avoid": "joint discomfort or body swing", "view": "front"}, "tbar": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/0.jpg", "equipment": "Chest-supported row machine", "recognize": "Chest-Supported T-Bar Row — reference image shows the equipment and movement.", "feel": "Mid-back thickness", "avoid": "joint discomfort or body swing", "view": "front"}, "singlelat": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Lat_Pulldown/0.jpg", "equipment": "High cable + D-handle", "recognize": "Single-Arm Cable Lat Pulldown — reference image shows the equipment and movement.", "feel": "Lower lats", "avoid": "joint discomfort or body swing", "view": "front"}, "revpec": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sled_Reverse_Flye/0.jpg", "equipment": "Reverse pec-deck machine", "recognize": "Reverse Pec Deck — reference image shows the equipment and movement.", "feel": "Rear delts", "avoid": "joint discomfort or body swing", "view": "front"}, "preacher": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/0.jpg", "equipment": "Preacher bench + EZ bar", "recognize": "Preacher Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "bayes": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_One-Arm_Cable_Curl/0.jpg", "equipment": "Low cable + D-handle", "recognize": "Bayesian Cable Curl — reference image shows the equipment and movement.", "feel": "Biceps long head", "avoid": "joint discomfort or body swing", "view": "front"}, "crunch": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg", "equipment": "High cable + rope", "recognize": "Kneeling Cable Crunch — reference image shows the equipment and movement.", "feel": "Rectus abdominis", "avoid": "joint discomfort or body swing", "view": "front"}, "deadbug": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg", "equipment": "Mat", "recognize": "Dead Bug — reference image shows the equipment and movement.", "feel": "Deep core / bracing", "avoid": "joint discomfort or body swing", "view": "front"}, "seatedohp": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg", "equipment": "Bench with back support + dumbbells", "recognize": "Seated Dumbbell Shoulder Press — reference image shows the equipment and movement.", "feel": "Front/side delts", "avoid": "joint discomfort or body swing", "view": "front"}, "seatedlateral": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/0.jpg", "equipment": "Seated bench + dumbbells", "recognize": "Seated Dumbbell Lateral Raise — reference image shows the equipment and movement.", "feel": "Side delts", "avoid": "joint discomfort or body swing", "view": "front"}, "cablerear": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/0.jpg", "equipment": "Crossed cable handles", "recognize": "Cable Rear-Delt Fly — reference image shows the equipment and movement.", "feel": "Rear delts", "avoid": "joint discomfort or body swing", "view": "front"}, "facepull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg", "equipment": "High cable + rope", "recognize": "Rope Face Pull — reference image shows the equipment and movement.", "feel": "Rear delts / external rotators", "avoid": "joint discomfort or body swing", "view": "front"}, "crosshammer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/0.jpg", "equipment": "Dumbbells", "recognize": "Cross-Body Hammer Curl — reference image shows the equipment and movement.", "feel": "Brachialis / brachioradialis", "avoid": "joint discomfort or body swing", "view": "front"}, "revpress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/0.jpg", "equipment": "High cable + straight bar", "recognize": "Reverse-Grip Cable Pressdown — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "skull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/0.jpg", "equipment": "Bench + EZ bar", "recognize": "EZ-Bar Skullcrusher — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "hanging": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg", "equipment": "Pull-up bar or captain chair", "recognize": "Hanging Leg Raise (bent knee option) — reference image shows the equipment and movement.", "feel": "Lower abdominal region / pelvic control", "avoid": "joint discomfort or body swing", "view": "front"}, "pallof": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg", "equipment": "Chest-height cable + D-handle", "recognize": "Pallof Press — reference image shows the equipment and movement.", "feel": "Obliques / anti-rotation", "avoid": "joint discomfort or body swing", "view": "front"}, "woodchop": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg", "equipment": "Cable tower + handle", "recognize": "Cable Wood Chop — reference image shows the equipment and movement.", "feel": "Obliques / rotation", "avoid": "joint discomfort or body swing", "view": "front"}, "straightpull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg", "equipment": "High cable + straight bar", "recognize": "Straight-Arm Cable Pulldown — reference image shows the equipment and movement.", "feel": "Lats", "avoid": "joint discomfort or body swing", "view": "front"}, "smithincline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Incline_Bench_Press/0.jpg", "equipment": "Smith machine + 20–35° bench", "recognize": "Smith Machine Incline Press — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "ropehammer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment/0.jpg", "equipment": "Low cable + rope", "recognize": "Rope Hammer Curl — reference image shows the equipment and movement.", "feel": "Brachialis / forearms", "avoid": "joint discomfort or body swing", "view": "front"}, "spider": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Curl/0.jpg", "equipment": "Incline bench + EZ bar", "recognize": "Spider Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "reversecurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Cable_Curl/0.jpg", "equipment": "Low cable + straight bar", "recognize": "Reverse Cable Curl — reference image shows the equipment and movement.", "feel": "Brachioradialis / forearms", "avoid": "joint discomfort or body swing", "view": "front"}, "closepull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg", "equipment": "High cable + neutral close handle", "recognize": "Close-Grip Lat Pulldown — reference image shows the equipment and movement.", "feel": "Lats", "avoid": "joint discomfort or body swing", "view": "front"}, "machineincline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/0.jpg", "equipment": "Incline chest-press machine", "recognize": "Converging Incline Chest Press — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "reversecrunch": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg", "equipment": "Mat or flat bench", "recognize": "Reverse Crunch — reference image shows the equipment and movement.", "feel": "Rectus abdominis / pelvic tuck", "avoid": "joint discomfort or body swing", "view": "front"}, "rowcable": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg", "equipment": "Low cable + close handle", "recognize": "Seated Cable Row — reference image shows the equipment and movement.", "feel": "Mid-back / lats", "avoid": "joint discomfort or body swing", "view": "front"}, "farmer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg", "equipment": "Two heavy dumbbells", "recognize": "Farmer Carry — reference image shows the equipment and movement.", "feel": "Core bracing / grip / traps", "avoid": "joint discomfort or body swing", "view": "front"}, "legsmith": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg", "equipment": "Dumbbells + support rail", "recognize": "Supported Split Squat — reference image shows the equipment and movement.", "feel": "Quads / glutes", "avoid": "joint discomfort or body swing", "view": "front"}, "hamcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg", "equipment": "Seated leg curl machine", "recognize": "Seated Leg Curl — reference image shows the equipment and movement.", "feel": "Hamstrings", "avoid": "joint discomfort or body swing", "view": "front"}, "abroll": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg", "equipment": "Ab wheel + exercise mat", "recognize": "Ab Wheel Rollout — reference image shows the equipment and movement.", "feel": "Anti-extension core", "avoid": "joint discomfort or body swing", "view": "front"}, "cableinclinefly": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/0.jpg", "equipment": "Incline bench + two low cables", "recognize": "Incline Cable Fly — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "machinepreacher": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Preacher_Curls/0.jpg", "equipment": "Preacher curl machine", "recognize": "Machine Preacher Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "highcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/High_Cable_Curls/0.jpg", "equipment": "Dual cable tower", "recognize": "High Cable Curl — reference image shows the equipment and movement.", "feel": "Biceps peak tension", "avoid": "joint discomfort or body swing", "view": "front"}, "ropeover": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg", "equipment": "High cable + rope", "recognize": "Rope Overhead Triceps Extension — reference image shows the equipment and movement.", "feel": "Long-head triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "cablelyingtri": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/0.jpg", "equipment": "Low cable + bench + bar", "recognize": "Lying Cable Triceps Extension — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "incline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg"}, "pulldown": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg"}, "machinepress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/0.jpg"}, "row": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg"}, "lateral": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg"}, "reardelt": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/0.jpg"}, "triceps": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg"}, "curl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg"}, "squat": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg"}, "rdl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg"}, "legpress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg"}, "legcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg"}, "calf": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg"}, "abs": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg"}, "ohp": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg"}, "onearmrow": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/0.jpg"}, "overheadtri": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg"}, "ezcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg"}, "hipthrust": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg"}, "bulgarian": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg"}, "legext": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg"}, "abwheel": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg"}}).forEach(k=>{exerciseVisuals[k]={...(exerciseVisuals[k]||{}),...{"lowfly": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg", "equipment": "Cable crossover", "recognize": "Low-to-High Cable Fly — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "bench": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg", "equipment": "Bench + barbell + safeties", "recognize": "Flat Barbell Bench Press — reference image shows the equipment and movement.", "feel": "Mid chest", "avoid": "joint discomfort or body swing", "view": "front"}, "pullup": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg", "equipment": "Pull-up bar or assisted machine", "recognize": "Pull-Up / Assisted Pull-Up — reference image shows the equipment and movement.", "feel": "Lat width", "avoid": "joint discomfort or body swing", "view": "front"}, "tbar": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/0.jpg", "equipment": "Chest-supported row machine", "recognize": "Chest-Supported T-Bar Row — reference image shows the equipment and movement.", "feel": "Mid-back thickness", "avoid": "joint discomfort or body swing", "view": "front"}, "singlelat": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Lat_Pulldown/0.jpg", "equipment": "High cable + D-handle", "recognize": "Single-Arm Cable Lat Pulldown — reference image shows the equipment and movement.", "feel": "Lower lats", "avoid": "joint discomfort or body swing", "view": "front"}, "revpec": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sled_Reverse_Flye/0.jpg", "equipment": "Reverse pec-deck machine", "recognize": "Reverse Pec Deck — reference image shows the equipment and movement.", "feel": "Rear delts", "avoid": "joint discomfort or body swing", "view": "front"}, "preacher": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/0.jpg", "equipment": "Preacher bench + EZ bar", "recognize": "Preacher Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "bayes": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_One-Arm_Cable_Curl/0.jpg", "equipment": "Low cable + D-handle", "recognize": "Bayesian Cable Curl — reference image shows the equipment and movement.", "feel": "Biceps long head", "avoid": "joint discomfort or body swing", "view": "front"}, "crunch": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg", "equipment": "High cable + rope", "recognize": "Kneeling Cable Crunch — reference image shows the equipment and movement.", "feel": "Rectus abdominis", "avoid": "joint discomfort or body swing", "view": "front"}, "deadbug": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg", "equipment": "Mat", "recognize": "Dead Bug — reference image shows the equipment and movement.", "feel": "Deep core / bracing", "avoid": "joint discomfort or body swing", "view": "front"}, "seatedohp": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg", "equipment": "Bench with back support + dumbbells", "recognize": "Seated Dumbbell Shoulder Press — reference image shows the equipment and movement.", "feel": "Front/side delts", "avoid": "joint discomfort or body swing", "view": "front"}, "seatedlateral": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/0.jpg", "equipment": "Seated bench + dumbbells", "recognize": "Seated Dumbbell Lateral Raise — reference image shows the equipment and movement.", "feel": "Side delts", "avoid": "joint discomfort or body swing", "view": "front"}, "cablerear": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/0.jpg", "equipment": "Crossed cable handles", "recognize": "Cable Rear-Delt Fly — reference image shows the equipment and movement.", "feel": "Rear delts", "avoid": "joint discomfort or body swing", "view": "front"}, "facepull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg", "equipment": "High cable + rope", "recognize": "Rope Face Pull — reference image shows the equipment and movement.", "feel": "Rear delts / external rotators", "avoid": "joint discomfort or body swing", "view": "front"}, "crosshammer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/0.jpg", "equipment": "Dumbbells", "recognize": "Cross-Body Hammer Curl — reference image shows the equipment and movement.", "feel": "Brachialis / brachioradialis", "avoid": "joint discomfort or body swing", "view": "front"}, "revpress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/0.jpg", "equipment": "High cable + straight bar", "recognize": "Reverse-Grip Cable Pressdown — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "skull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/0.jpg", "equipment": "Bench + EZ bar", "recognize": "EZ-Bar Skullcrusher — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "hanging": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg", "equipment": "Pull-up bar or captain chair", "recognize": "Hanging Leg Raise (bent knee option) — reference image shows the equipment and movement.", "feel": "Lower abdominal region / pelvic control", "avoid": "joint discomfort or body swing", "view": "front"}, "pallof": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg", "equipment": "Chest-height cable + D-handle", "recognize": "Pallof Press — reference image shows the equipment and movement.", "feel": "Obliques / anti-rotation", "avoid": "joint discomfort or body swing", "view": "front"}, "woodchop": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg", "equipment": "Cable tower + handle", "recognize": "Cable Wood Chop — reference image shows the equipment and movement.", "feel": "Obliques / rotation", "avoid": "joint discomfort or body swing", "view": "front"}, "straightpull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg", "equipment": "High cable + straight bar", "recognize": "Straight-Arm Cable Pulldown — reference image shows the equipment and movement.", "feel": "Lats", "avoid": "joint discomfort or body swing", "view": "front"}, "smithincline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Incline_Bench_Press/0.jpg", "equipment": "Smith machine + 20–35° bench", "recognize": "Smith Machine Incline Press — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "ropehammer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment/0.jpg", "equipment": "Low cable + rope", "recognize": "Rope Hammer Curl — reference image shows the equipment and movement.", "feel": "Brachialis / forearms", "avoid": "joint discomfort or body swing", "view": "front"}, "spider": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Curl/0.jpg", "equipment": "Incline bench + EZ bar", "recognize": "Spider Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "reversecurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Cable_Curl/0.jpg", "equipment": "Low cable + straight bar", "recognize": "Reverse Cable Curl — reference image shows the equipment and movement.", "feel": "Brachioradialis / forearms", "avoid": "joint discomfort or body swing", "view": "front"}, "closepull": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg", "equipment": "High cable + neutral close handle", "recognize": "Close-Grip Lat Pulldown — reference image shows the equipment and movement.", "feel": "Lats", "avoid": "joint discomfort or body swing", "view": "front"}, "machineincline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/0.jpg", "equipment": "Incline chest-press machine", "recognize": "Converging Incline Chest Press — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "reversecrunch": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg", "equipment": "Mat or flat bench", "recognize": "Reverse Crunch — reference image shows the equipment and movement.", "feel": "Rectus abdominis / pelvic tuck", "avoid": "joint discomfort or body swing", "view": "front"}, "rowcable": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg", "equipment": "Low cable + close handle", "recognize": "Seated Cable Row — reference image shows the equipment and movement.", "feel": "Mid-back / lats", "avoid": "joint discomfort or body swing", "view": "front"}, "farmer": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg", "equipment": "Two heavy dumbbells", "recognize": "Farmer Carry — reference image shows the equipment and movement.", "feel": "Core bracing / grip / traps", "avoid": "joint discomfort or body swing", "view": "front"}, "legsmith": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg", "equipment": "Dumbbells + support rail", "recognize": "Supported Split Squat — reference image shows the equipment and movement.", "feel": "Quads / glutes", "avoid": "joint discomfort or body swing", "view": "front"}, "hamcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg", "equipment": "Seated leg curl machine", "recognize": "Seated Leg Curl — reference image shows the equipment and movement.", "feel": "Hamstrings", "avoid": "joint discomfort or body swing", "view": "front"}, "abroll": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg", "equipment": "Ab wheel + exercise mat", "recognize": "Ab Wheel Rollout — reference image shows the equipment and movement.", "feel": "Anti-extension core", "avoid": "joint discomfort or body swing", "view": "front"}, "cableinclinefly": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/0.jpg", "equipment": "Incline bench + two low cables", "recognize": "Incline Cable Fly — reference image shows the equipment and movement.", "feel": "Upper chest", "avoid": "joint discomfort or body swing", "view": "front"}, "machinepreacher": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Preacher_Curls/0.jpg", "equipment": "Preacher curl machine", "recognize": "Machine Preacher Curl — reference image shows the equipment and movement.", "feel": "Biceps", "avoid": "joint discomfort or body swing", "view": "front"}, "highcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/High_Cable_Curls/0.jpg", "equipment": "Dual cable tower", "recognize": "High Cable Curl — reference image shows the equipment and movement.", "feel": "Biceps peak tension", "avoid": "joint discomfort or body swing", "view": "front"}, "ropeover": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg", "equipment": "High cable + rope", "recognize": "Rope Overhead Triceps Extension — reference image shows the equipment and movement.", "feel": "Long-head triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "cablelyingtri": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/0.jpg", "equipment": "Low cable + bench + bar", "recognize": "Lying Cable Triceps Extension — reference image shows the equipment and movement.", "feel": "Triceps", "avoid": "joint discomfort or body swing", "view": "front"}, "incline": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg"}, "pulldown": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg"}, "machinepress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/0.jpg"}, "row": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg"}, "lateral": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg"}, "reardelt": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/0.jpg"}, "triceps": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg"}, "curl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg"}, "squat": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg"}, "rdl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg"}, "legpress": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg"}, "legcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg"}, "calf": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg"}, "abs": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg"}, "ohp": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg"}, "onearmrow": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/0.jpg"}, "overheadtri": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg"}, "ezcurl": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg"}, "hipthrust": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg"}, "bulgarian": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg"}, "legext": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg"}, "abwheel": {"photo": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg"}}[k]}});
+
+const days=[{"name": "MON — TITAN / Upper Chest + Width", "focus": "Upper chest • V-taper • side delts", "groups": [["incline", "pulldown"], ["row", "lowfly"], ["lateral", "triceps"], ["crosshammer", "revpress"]], "note": "A1/A2 antagonistic chest + back; 2–3 min between heavy paired rounds. Finish with shoulders, biceps and triceps."}, {"name": "TUE — V-TAPER / Back + Biceps", "focus": "Back width • thickness • biceps • abs", "groups": [["pullup", "tbar"], ["singlelat", "revpec"], ["preacher", "bayes"], ["crunch", "deadbug"]], "note": "Width + thickness across distinct angles. Do not turn heavy pull-ups into rushed conditioning."}, {"name": "THU — ARMOR / Delts + Arms", "focus": "Capped shoulders • bigger arms • core", "groups": [["seatedohp", "facepull"], ["seatedlateral", "cablerear"], ["curl", "ropeover"], ["crosshammer", "revpress"], ["abroll", "woodchop"]], "note": "Shoulder/arm specialization: lateral and rear delts, elbow flexion, triceps long head, anti-extension and rotation."}, {"name": "SAT — POWER / Upper + Leg Maintenance", "focus": "Upper strength • hamstring/quad maintenance • abs", "groups": [["bench", "rowcable"], ["smithincline", "straightpull"], ["lateral", "highcurl"], ["legpress", "hamcurl"], ["hanging", "pallof"]], "note": "Two light leg-maintenance movements only. Schedule far from your hardest bike ride when possible."}, {"name": "OPTIONAL — 20-min Detail Pump", "focus": "Recovery-dependent shoulders + arms", "groups": [["seatedlateral", "cablerear"], ["highcurl", "ropeover"]], "note": "Optional only when recovering well; never replace a scheduled upper-body session."}].map(d=>({...d,ids:d.groups.flat()}));
+const accessorySwaps=[{"lowfly": "cableinclinefly", "row": "tbar", "crosshammer": "ropehammer", "triceps": "skull", "pallof": "deadbug", "singlelat": "closepull", "revpec": "cablerear", "preacher": "machinepreacher", "bayes": "spider", "crunch": "reversecrunch", "seatedlateral": "lateral", "cablerear": "revpec", "curl": "bayes", "revpress": "skull", "woodchop": "pallof", "smithincline": "machineincline", "straightpull": "singlelat", "highcurl": "spider", "legpress": "legsmith", "hamcurl": "hamcurl", "hanging": "crunch"}, {"lowfly": "machineincline", "row": "onearmrow", "crosshammer": "reversecurl", "triceps": "skull", "pallof": "woodchop", "singlelat": "straightpull", "revpec": "facepull", "preacher": "spider", "bayes": "highcurl", "crunch": "hanging", "seatedlateral": "lateral", "cablerear": "revpec", "curl": "preacher", "revpress": "cablelyingtri", "woodchop": "deadbug", "smithincline": "cableinclinefly", "straightpull": "closepull", "highcurl": "ropehammer", "legpress": "legsmith", "hamcurl": "hamcurl", "hanging": "reversecrunch"}];
+const PROGRAM_START='2026-11-30';
+function programWeek(d=new Date()){
+ const date=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const anchor=new Date(PROGRAM_START+'T00:00:00');
+ return Math.max(1,Math.floor((date-anchor)/604800000)+1);
+}
+function trainingBlock(d=new Date()){return Math.min(3,Math.ceil(programWeek(d)/4));}
+function dayWithBlock(day,d=new Date()){
+ const block=trainingBlock(d); const sw=block===1?{}:accessorySwaps[block-2];
+ let groups=day.groups.map(g=>g.map(id=>sw[id]||id));
+ // When alternate pair substitutions collide, retain the original so no exercise appears twice in one session.
+ const seen=new Set();groups=groups.map((g,gi)=>g.map((id,k)=>{const orig=day.groups[gi][k];const pick=seen.has(id)?orig:id;seen.add(pick);return pick;}));
+ return {...day,groups,ids:groups.flat(),block,week:programWeek(d)};
+}
+function supersetEnabled(){return localStorage.getItem('mtosSupersets')!=='off';}
+function pairRest(){return +(localStorage.getItem('mtosPairRest')||'150');}
+const IMAGE_FALLBACK='<span class="thumbLabel">View technique</span>';
+function exerciseThumb(e){const url=(exerciseVisuals[e.id]||{}).photo;return `<div class="miniVis thumbVis">${stickFigure(e.pattern)}${url?`<img src="${url}" alt="${e.name}" loading="lazy" onerror="this.remove()">`:''}</div>`;}
+
+const recipes=[
+{name:"Steak & Garlic Butter Broccoli",cat:"Dinner",emoji:"🥩",kcal:610,p:52,f:41,c:8,ingredients:["220g lean sirloin","250g broccoli","15g butter","garlic, salt, pepper"],steps:["Sear steak to preferred doneness; rest.","Steam or pan-cook broccoli.","Finish broccoli with measured butter and garlic."]},
+{name:"Chicken Caesar Power Bowl",cat:"Lunch",emoji:"🥗",kcal:520,p:58,f:28,c:9,ingredients:["220g chicken breast","romaine lettuce","20g parmesan","25g Caesar dressing","optional anchovy/lemon"],steps:["Grill seasoned chicken.","Toss lettuce with measured dressing and parmesan.","Slice chicken over bowl."]},
+{name:"Salmon, Asparagus & Lemon Mayo",cat:"Dinner",emoji:"🐟",kcal:590,p:45,f:43,c:7,ingredients:["200g salmon","250g asparagus","20g mayonnaise","lemon, dill"],steps:["Bake or pan-sear salmon.","Roast asparagus.","Mix mayo with lemon/dill and portion carefully."]},
+{name:"Greek Yogurt Keto Protein Bowl",cat:"Breakfast",emoji:"🥣",kcal:360,p:42,f:17,c:10,ingredients:["250g high-protein Greek yogurt","25g whey","15g walnuts","40g raspberries","cinnamon"],steps:["Mix whey into yogurt.","Top with measured walnuts and berries.","Add cinnamon or zero-cal sweetener if desired."]},
+{name:"Eggs, Smoked Salmon & Avocado",cat:"Breakfast",emoji:"🍳",kcal:530,p:36,f:39,c:9,ingredients:["3 eggs","100g smoked salmon","1/2 avocado","spinach","lemon"],steps:["Scramble or poach eggs.","Wilt spinach.","Serve with salmon and avocado; season with lemon."]},
+{name:"Turkey Taco Lettuce Cups",cat:"Lunch",emoji:"🌮",kcal:470,p:55,f:25,c:8,ingredients:["220g lean turkey mince","romaine leaves","30g cheddar","30g sour cream","taco spices"],steps:["Brown turkey with spices.","Spoon into lettuce leaves.","Top with measured cheese and sour cream."]},
+{name:"Beef Kofta + Tahini Cucumber",cat:"Dinner",emoji:"🧆",kcal:560,p:48,f:38,c:10,ingredients:["220g lean beef mince","parsley, cumin, paprika","cucumber","20g tahini","lemon"],steps:["Shape seasoned beef into kofta and grill.","Dice cucumber with lemon and salt.","Thin tahini with water/lemon; measure portion."]},
+{name:"Cottage Cheese Omelette",cat:"Breakfast",emoji:"🧀",kcal:420,p:46,f:25,c:7,ingredients:["3 eggs","150g cottage cheese","mushrooms","spinach","herbs"],steps:["Cook mushrooms/spinach.","Add beaten eggs.","Fold in cottage cheese and herbs."]},
+{name:"Tuna Avocado Crunch Bowl",cat:"Lunch",emoji:"🥑",kcal:450,p:45,f:27,c:9,ingredients:["1 large can tuna in water, drained","1/2 avocado","celery/cucumber","20g mayo","lemon, herbs"],steps:["Mix tuna with mayo and lemon.","Fold in chopped vegetables.","Top with avocado."]},
+{name:"Chicken Shawarma Plate — Keto",cat:"Dinner",emoji:"🍗",kcal:540,p:60,f:28,c:11,ingredients:["230g chicken thigh/breast mix","shawarma spices","cabbage salad","30g tahini sauce","pickles"],steps:["Marinate and sear chicken.","Slice over cabbage salad.","Add measured tahini and pickles; skip pita."]},
+{name:"Protein Mocha Shake",cat:"Snack",emoji:"🥤",kcal:250,p:35,f:9,c:7,ingredients:["30g whey","250ml unsweetened almond milk","espresso","10g peanut butter","ice"],steps:["Blend everything until smooth.","Use measured peanut butter.","Drink as a convenience meal, not an automatic extra."]},
+{name:"Halloumi Chicken Skewers",cat:"Lunch",emoji:"🍢",kcal:570,p:57,f:35,c:8,ingredients:["180g chicken breast","70g halloumi","zucchini/pepper","lemon, oregano"],steps:["Cube and skewer ingredients.","Grill until chicken is cooked.","Finish with lemon and herbs."]}
+];
+
+const qs=s=>document.querySelector(s), qsa=s=>[...document.querySelectorAll(s)];
+
+function muscleMap(muscle,view){
+ const m=(muscle||"").toLowerCase();
+ const active=n=>m.includes(n);
+ const chest=active("chest"), shoulders=active("shoulder")||active("delt"), back=active("back")||active("lat"),
+ arms=active("bicep")||active("tricep")||active("arm"), quads=active("quad"), glutes=active("glute"),
+ ham=active("ham"), calves=active("cal"), abs=active("ab");
+ const on="#ff4d5e", off="#394554";
+ return `<svg viewBox="0 0 120 190" aria-label="Target muscle map">
+ <circle cx="60" cy="18" r="12" fill="${off}"/>
+ <path d="M45 33 Q60 28 75 33 L82 75 Q72 88 60 88 Q48 88 38 75Z" fill="${back?on:off}"/>
+ <path d="M43 38 Q50 33 59 38 L59 59 Q50 60 43 53Z" fill="${chest?on:off}"/>
+ <path d="M61 38 Q70 33 77 38 L77 53 Q70 60 61 59Z" fill="${chest?on:off}"/>
+ <circle cx="37" cy="43" r="9" fill="${shoulders?on:off}"/><circle cx="83" cy="43" r="9" fill="${shoulders?on:off}"/>
+ <rect x="27" y="48" width="10" height="43" rx="5" fill="${arms?on:off}"/><rect x="83" y="48" width="10" height="43" rx="5" fill="${arms?on:off}"/>
+ <path d="M49 62 H71 L69 83 H51Z" fill="${abs?on:off}"/>
+ <path d="M46 84 Q60 78 74 84 L76 102 Q60 110 44 102Z" fill="${glutes?on:off}"/>
+ <rect x="43" y="100" width="14" height="48" rx="7" fill="${quads||ham?on:off}"/><rect x="63" y="100" width="14" height="48" rx="7" fill="${quads||ham?on:off}"/>
+ <rect x="45" y="148" width="10" height="32" rx="5" fill="${calves?on:off}"/><rect x="65" y="148" width="10" height="32" rx="5" fill="${calves?on:off}"/>
+ <text x="60" y="188" text-anchor="middle" fill="#77869a" font-size="8">${view==="rear"?"REAR EMPHASIS":"TARGET EMPHASIS"}</text>
+ </svg>`;
+}
+function realExerciseVisual(e){
+ const v=exerciseVisuals[e.id]||{};
+ if(v.photo){
+   return `<div class="realVisual">${stickFigure(e.pattern,true)}<img src="${v.photo}" alt="${e.name} exercise reference photo" loading="lazy" onerror="this.parentElement.classList.add('brokenPhoto');this.remove()"><span class="equipmentBadge">${v.equipment||""}</span><span class="feelBadge">FEEL: ${v.feel||e.muscle}</span></div>`;
+ }
+ return `<div class="realVisual">${stickFigure(e.pattern,true)}<div class="photoFallback"><b>${v.equipment||"Gym equipment"}</b><span>${v.recognize||e.name}</span></div><span class="feelBadge">FEEL: ${v.feel||e.muscle}</span></div>`;
+}
+
+function stickFigure(pattern,big=false){
+ const w=big?420:210,h=big?300:160;
+ const primary={"press":"#ff5869","pressup":"#ff5869","pull":"#56d5ff","row":"#56d5ff","lateral":"#b996ff","fly":"#b996ff","curl":"#f5c85f","triceps":"#f5c85f","tricepsup":"#f5c85f","squat":"#5bd47b","hinge":"#5bd47b","curlleg":"#5bd47b","extendleg":"#5bd47b","split":"#5bd47b","calf":"#78df95","abs":"#ff9c5f"}[pattern]||"#56d5ff";
+ let body=`<circle cx="105" cy="29" r="13" fill="#cbd5e1"/><line x1="105" y1="42" x2="105" y2="94" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/><line x1="105" y1="94" x2="82" y2="142" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/><line x1="105" y1="94" x2="128" y2="142" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>`;
+ let motion="";
+ if(["press"].includes(pattern)){body+=`<line x1="101" y1="55" x2="72" y2="80" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="109" y1="55" x2="138" y2="80" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><circle cx="64" cy="87" r="9" fill="#8fa1b5"/><circle cx="146" cy="87" r="9" fill="#8fa1b5"/>`;motion=`<path d="M58 112 Q44 79 62 51" fill="none" stroke="${primary}" stroke-width="3"/><path d="M152 112 Q166 79 148 51" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ else if(pattern==="pressup"){body+=`<line x1="101" y1="55" x2="82" y2="25" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="109" y1="55" x2="128" y2="25" stroke="${primary}" stroke-width="10" stroke-linecap="round"/>`;motion=`<path d="M75 70 L75 26" stroke="${primary}" stroke-width="3"/><path d="M135 70 L135 26" stroke="${primary}" stroke-width="3"/>`}
+ else if(["pull","row"].includes(pattern)){body+=`<line x1="101" y1="58" x2="70" y2="55" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="109" y1="58" x2="140" y2="55" stroke="${primary}" stroke-width="10" stroke-linecap="round"/>`;motion=`<path d="M40 55 L70 55" stroke="${primary}" stroke-width="3"/><path d="M170 55 L140 55" stroke="${primary}" stroke-width="3"/>`}
+ else if(["lateral","fly"].includes(pattern)){body+=`<line x1="101" y1="58" x2="55" y2="58" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="109" y1="58" x2="155" y2="58" stroke="${primary}" stroke-width="10" stroke-linecap="round"/>`;motion=`<path d="M55 88 Q46 68 55 44" fill="none" stroke="${primary}" stroke-width="3"/><path d="M155 88 Q164 68 155 44" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ else if(["curl","triceps","tricepsup"].includes(pattern)){body+=`<line x1="101" y1="58" x2="82" y2="92" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="109" y1="58" x2="128" y2="92" stroke="${primary}" stroke-width="10" stroke-linecap="round"/>`;motion=`<path d="M76 111 Q62 92 78 70" fill="none" stroke="${primary}" stroke-width="3"/><path d="M134 111 Q148 92 132 70" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ else if(["squat","split"].includes(pattern)){body=`<circle cx="105" cy="32" r="13" fill="#cbd5e1"/><line x1="105" y1="45" x2="95" y2="91" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/><line x1="95" y1="91" x2="68" y2="116" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="68" y1="116" x2="47" y2="145" stroke="${primary}" stroke-width="9" stroke-linecap="round"/><line x1="95" y1="91" x2="130" y2="110" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="130" y1="110" x2="155" y2="145" stroke="${primary}" stroke-width="9" stroke-linecap="round"/>`;motion=`<path d="M178 55 L178 118" stroke="${primary}" stroke-width="3"/>`}
+ else if(pattern==="hinge"){body=`<circle cx="139" cy="47" r="13" fill="#cbd5e1"/><line x1="128" y1="58" x2="96" y2="86" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/><line x1="96" y1="86" x2="77" y2="140" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="96" y1="86" x2="120" y2="141" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="111" y1="72" x2="128" y2="113" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>`;motion=`<path d="M70 62 Q87 42 112 45" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ else if(["curlleg","extendleg","calf"].includes(pattern)){body+=`<line x1="103" y1="95" x2="76" y2="124" stroke="${primary}" stroke-width="10" stroke-linecap="round"/><line x1="107" y1="95" x2="138" y2="125" stroke="${primary}" stroke-width="10" stroke-linecap="round"/>`;motion=`<path d="M75 138 Q62 118 78 101" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ else if(pattern==="abs"){body=`<circle cx="117" cy="35" r="13" fill="#cbd5e1"/><path d="M114 49 Q94 67 101 94" fill="none" stroke="${primary}" stroke-width="11" stroke-linecap="round"/><line x1="101" y1="94" x2="73" y2="135" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/><line x1="101" y1="94" x2="132" y2="132" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>`;motion=`<path d="M146 50 Q126 73 126 99" fill="none" stroke="${primary}" stroke-width="3"/>`}
+ return `<svg viewBox="0 0 210 160" width="${w}" height="${h}" aria-label="Schematic movement illustration"><rect x="1" y="1" width="208" height="158" rx="16" fill="none"/><g>${body}${motion}</g><g fill="${primary}"><circle cx="105" cy="62" r="4"/></g><text x="10" y="151" fill="#6f8196" font-size="9">schematic • motion + emphasis</text></svg>`;
+}
+function exById(id){return exercises.find(e=>e.id===id)}
+function openExercise(id){
+ const e=exById(id); if(!e)return;
+ qs("#modalTitle").textContent=e.name;
+ const v=exerciseVisuals[e.id]||{};
+ qs("#modalContent").innerHTML=`<div class="detailGrid">
+ <div>${realExerciseVisual(e)}<div class="photoSource">Reference image is for exercise recognition; exact machine design can vary by gym.</div></div>
+ <div>
+   <div class="eyebrow">What you are looking for in the gym</div>
+   <h2 style="margin-top:4px">${v.equipment||e.name}</h2>
+   <p style="font-size:17px;color:#eef3f8"><b>${v.recognize||""}</b></p>
+   <div class="lookFor">
+     <div><small>Primary target</small><b>${v.feel||e.muscle}</b></div>
+     <div><small>Prescription</small><b>${e.sets} × ${e.reps}</b></div>
+     <div><small>Stop with</small><b>RIR ${e.rir}</b></div>
+   </div>
+   <div class="muscleMini">${muscleMap(v.feel||e.muscle,v.view)}<div><div class="eyebrow">FEEL IT HERE</div><div class="feel">${v.feel||e.muscle}</div><div class="avoidFeel">If you mainly feel: ${v.avoid||"joints / unrelated muscles"}, reduce load and reset technique.</div></div></div>
+ </div></div>
+ <div class="detailGrid" style="margin-top:12px">
+ <div><h3>1 — Set yourself up</h3>${e.setup.map((x,i)=>`<div class="cue"><b>${i+1}.</b> ${x}</div>`).join("")}
+ <h3>2 — Do the rep</h3>${e.steps.map((x,i)=>`<div class="cue good"><b>${i+1}.</b> ${x}</div>`).join("")}</div>
+ <div><h3>Make every rep count</h3>${e.cues.map(x=>`<div class="cue">⚡ ${x}</div>`).join("")}
+ <h3>Stop doing this</h3>${e.mistakes.map(x=>`<div class="cue bad">✕ ${x}</div>`).join("")}</div>
+ </div>`;
+ qs("#exerciseModal").classList.add("open");
+}
+function initTabs(){qsa(".tabbtn").forEach(b=>b.addEventListener("click",()=>{qsa(".tabbtn").forEach(x=>x.classList.remove("active"));qsa(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");qs("#"+b.dataset.tab).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}))}
+function renderAcademy(filter="All"){
+ const cats=["All",...new Set(exercises.map(e=>e.cat))]; qs("#academyFilters").innerHTML=cats.map(c=>`<button class="filterBtn ${c===filter?"active":""}" data-cat="${c}">${c}</button>`).join("");
+ qsa("#academyFilters button").forEach(b=>b.addEventListener("click",()=>renderAcademy(b.dataset.cat)));
+ const list=filter==="All"?exercises:exercises.filter(e=>e.cat===filter);
+ qs("#exerciseLibrary").innerHTML=list.map(e=>`<article class="exCard" data-id="${e.id}">${realExerciseVisual(e)}<div class="exBody"><h3>${e.name}</h3><div class="exMeta">${e.sets} sets • ${e.reps} reps • RIR ${e.rir}</div><p class="small"><b style="color:#eef3f8">WHAT IT IS:</b> ${(exerciseVisuals[e.id]||{}).recognize||e.cues[0]}</p></div></article>`).join("");
+ qsa(".exCard").forEach(c=>c.addEventListener("click",()=>openExercise(c.dataset.id)));
+}
+function renderTraining(){
+ const b=trainingBlock(),w=programWeek();
+ const on=supersetEnabled(),rest=pairRest();
+ const doses=days.map(d=>dayWithBlock(d));
+ qs('#trainingDays').innerHTML=`<div class="trainingControls">
+  <div><div class="eyebrow">12-week transformation • current week ${w} / 12</div><b>Block ${b}: ${['','Foundation + technique','Overload + new angles','Specialization + density'][b]}</b><p class="small">Keep anchor lifts stable for comparison; accessories change after weeks 4 and 8. When every set reaches the top of its rep range with clean technique and target RIR for two sessions, add the smallest practical load (typically 2–5%). Stop if form or joints object. Warm up 5–10 minutes and ramp gradually before heavier compounds.</p></div>
+  <label class="toggleRow"><input type="checkbox" id="supersetToggle" ${on?'checked':''}> Pair exercises as supersets</label>
+  <label>Rest after A1/A2 pair <select id="pairRestSelect"><option value="90" ${rest===90?'selected':''}>90 sec</option><option value="120" ${rest===120?'selected':''}>120 sec</option><option value="150" ${rest===150?'selected':''}>150 sec</option><option value="180" ${rest===180?'selected':''}>180 sec</option></select></label>
+  <div class="small">For a heavy pair, rest 2–3 min after both exercises; rest longer if performance drops. With supersets off, complete straight sets before advancing.</div>
+ </div>
+ <div class="programQuickStats"><div><strong>4</strong><small>Upper-priority days</small></div><div><strong>3</strong><small>Core exposures</small></div><div><strong>1</strong><small>Brief leg block</small></div><div><strong>${exercises.length}</strong><small>Illustrated exercises</small></div></div>
+ ${doses.map((d,i)=>`<div class="trainingSession"><div class="eyebrow">${d.focus}</div><h2>${d.name}</h2><p class="small">${d.note}</p>
+ ${d.groups.map((g,gi)=>`<div class="supersetGroup"><div class="superHeader">${on?'PAIR '+String.fromCharCode(65+gi)+' • '+rest+' sec rest after both':'STRAIGHT SETS • rest as needed'}</div><div class="exerciseList">${g.map(id=>{const e=exById(id);return `<div class="exerciseRow" data-id="${id}">${exerciseThumb(e)}<div><b>${e.name}</b><span class="small">${e.muscle}</span></div><div><span class="pill">${e.sets} × ${e.reps}</span><span class="pill">RIR ${e.rir}</span></div></div>`}).join('')}</div></div>`).join('')}</div>`).join('')}`;
+ qsa('#trainingDays .exerciseRow').forEach(r=>r.addEventListener('click',()=>openExercise(r.dataset.id)));
+ qs('#supersetToggle').addEventListener('change',e=>{localStorage.setItem('mtosSupersets',e.target.checked?'on':'off');renderTraining();renderTodaySmart();});
+ qs('#pairRestSelect').addEventListener('change',e=>{localStorage.setItem('mtosPairRest',e.target.value);renderTraining();renderTodaySmart();});
+}
+
+function todayIndex(){
+ const d=new Date().getDay(); if(d===1)return 0;if(d===2)return 1;if(d===4)return 2;if(d===5||d===6)return 3;return 4;
+}
+function renderToday(){
+ const d=days[todayIndex()];qs("#todayWorkoutTitle").textContent=d.name+" — "+d.focus;
+ qs("#todayWorkoutText").textContent=todayIndex()===4?"Recovery / optional pump day. If joints, sleep or performance are poor, walk and recover instead.":"High-value work. Click each exercise before your first session to learn the setup and cues.";
+ qs("#todayExercises").innerHTML=d.ids.map(id=>{const e=exById(id);return `<div class="exerciseRow" data-id="${id}"><div class="miniVis" style="overflow:hidden">${(exerciseVisuals[e.id]||{}).photo?`<img src="${exerciseVisuals[e.id].photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:stickFigure(e.pattern)}</div><div><b>${e.name}</b><span class="small">${e.muscle}</span></div><div><span class="pill">${e.sets}×${e.reps}</span></div></div>`}).join("");
+ qsa("#todayExercises .exerciseRow").forEach(r=>r.addEventListener("click",()=>openExercise(r.dataset.id)));
+}
+function renderChecklist(){
+ const items=[["train","Training / recovery plan"],["cal","Calories ±5%"],["pro","Protein target"],["steps","8–12k steps"],["water","Hydration"],["sleep","7h+ sleep opportunity"]];
+ const key=new Date().toISOString().slice(0,10), all=JSON.parse(localStorage.getItem("mtosDaily")||"{}"), d=all[key]||{};
+ qs("#checklist").innerHTML=items.map(([k,t])=>`<label class="check"><input type="checkbox" data-key="${k}" ${d[k]?"checked":""}> ${t}</label>`).join("");
+ qsa("#checklist input").forEach(x=>x.addEventListener("change",scoreDay));scoreDay();
+}
+function scoreDay(){
+ const b=qsa("#checklist input"),s=Math.round(b.filter(x=>x.checked).length/b.length*100);qs("#dailyScore").textContent=s+"%";qs("#heroScore").textContent=s+"%";qs("#dailyBar").style.width=s+"%";qs("#scoreRing").style.setProperty("--score",s);
+}
+function saveDay(){updateTodayScore();}
+function phases(){
+ const titles=['Foundation','Progressive overload','Visual specialization'];const start=['30 Nov–27 Dec','28 Dec–24 Jan','25 Jan–21 Feb'];const b=trainingBlock(),idx=b-1;
+ qs('#phaseStrip').innerHTML=titles.map((x,i)=>`<div class="phase ${i===idx?'active':''}"><b>${i+1}. ${x}</b><div class="small">${start[i]}</div></div>`).join('');
+ qs('#phaseTitle').textContent='Block '+b+' — '+titles[idx];
+ qs('#phaseText').textContent=['Build exercise technique and stable tracking, 1–3 reps in reserve on most sets.','Rotate accessory angles, retain anchor lifts, push clean rep progression.','Keep quality high, adjust recovery to cycling, and finish with a lower-fatigue week.'][idx];
+ qs('#phaseMini').textContent=titles[idx];
+}
+function renderRecipes(filter="All"){
+ const cats=["All",...new Set(recipes.map(r=>r.cat))];qs("#recipeFilters").innerHTML=cats.map(c=>`<button class="filterBtn ${c===filter?"active":""}" data-r="${c}">${c}</button>`).join("");qsa("#recipeFilters button").forEach(b=>b.addEventListener("click",()=>renderRecipes(b.dataset.r)));
+ const list=filter==="All"?recipes:recipes.filter(r=>r.cat===filter);
+ qs("#recipeGrid").innerHTML=list.map((r,i)=>`<article class="recipe"><div class="recipeTop"><div><div class="eyebrow">${r.cat}</div><b>${r.name}</b></div><div class="emoji">${r.emoji}</div></div><div class="recipeBody"><div class="macro"><span>${r.kcal} kcal</span><span>${r.p}g protein</span><span>${r.f}g fat</span><span>${r.c}g net-ish carbs</span></div><button class="ghost recipeToggle" style="margin-top:10px">View recipe</button><div class="recipeDetails"><h3>Ingredients</h3><ul>${r.ingredients.map(x=>`<li>${x}</li>`).join("")}</ul><h3>Method</h3><ol>${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div></div></article>`).join("");
+ qsa(".recipeToggle").forEach(b=>b.addEventListener("click",()=>{const r=b.closest(".recipe");r.classList.toggle("open");b.textContent=r.classList.contains("open")?"Hide":"View recipe"}));
+}
+function calculate(){
+ const sex=qs("#sex").value,age=+qs("#age").value,h=+qs("#height").value,w=+qs("#weight").value,af=+qs("#activity").value,def=+qs("#deficit").value,pkg=+qs("#protein").value,mode=qs("#dietMode").value;
+ if(!age||!h||!w)return;
+ const bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161),tdee=Math.round(bmr*af),cal=Math.round(tdee*(1-def)/10)*10,p=Math.round(w*pkg);let f,c;
+ if(mode==="keto"){c=30;f=Math.max(45,Math.round((cal-p*4-c*4)/9))}else{f=Math.round(w*.8);c=Math.max(0,Math.round((cal-p*4-f*9)/4))}
+ qs("#calories").textContent=cal;qs("#proteinOut").textContent=p+"g";qs("#fatOut").textContent=f+"g";qs("#carbsOut").textContent=c+"g";
+ localStorage.setItem("mtosMacros",JSON.stringify({sex,age,h,w,af,def,pkg,mode}));
+}
+function loadMacros(){const s=JSON.parse(localStorage.getItem("mtosMacros")||"null");if(s){qs("#sex").value=s.sex;qs("#age").value=s.age;qs("#height").value=s.h;qs("#weight").value=s.w;qs("#activity").value=s.af;qs("#deficit").value=s.def;qs("#protein").value=s.pkg;qs("#dietMode").value=s.mode}calculate()}
+function addCheckin(){
+ const x={date:qs("#ciDate").value,weight:+qs("#ciWeight").value,waist:+qs("#ciWaist").value,adh:+qs("#ciAdherence").value,perf:+qs("#ciPerformance").value,sleep:+qs("#ciSleep").value};if(!x.date||!x.weight)return;
+ const a=JSON.parse(localStorage.getItem("mtosCheckins")||"[]");a.push(x);a.sort((m,n)=>m.date.localeCompare(n.date));localStorage.setItem("mtosCheckins",JSON.stringify(a));renderCheckins();
+}
+function renderCheckins(){
+ const a=JSON.parse(localStorage.getItem("mtosCheckins")||"[]"),tb=qs("#checkinTable tbody");tb.innerHTML=a.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${x.weight}</td><td>${x.waist||""}</td><td>${x.adh||""}%</td><td>${x.perf||""}</td><td>${x.sleep||""}</td></tr>`).join("");
+ if(a.length<2){qs("#coachNote").textContent="Add two weekly check-ins to activate trend coaching.";return}
+ const p=a.at(-2),c=a.at(-1),pct=(c.weight-p.weight)/p.weight*100;let n;if(c.adh<80)n="Execution issue first: adherence <80%. Do not lower calories.";else if(pct>-.25)n="Slow trend. If repeated next week at ≥85% adherence, remove ~100–150 kcal OR add ~1,500 steps/day.";else if(pct<-1&&c.perf<=2)n="Fast loss + poor performance: add ~150–200 kcal and review recovery.";else n="Productive trend. Keep the plan unchanged.";qs("#coachNote").textContent=n;
+}
+function countdown(){const end=new Date("2027-02-21T23:59:59"),d=Math.max(0,Math.ceil((end-new Date())/86400000));qs("#countdown").textContent=d+" days in the 12-week plan";}
+
+function localDateISO(d=new Date()){
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function planForDate(d){
+ const n=d.getDay();const idx=n===1?0:n===2?1:n===4?2:n===6?3:-1;
+ if(idx>=0)return dayWithBlock(days[idx],d);
+ return {name:n===0?'SUN — Recover + Check-in':n===3?'WED — Bike / Recover':'FRI — Bike / Recover',focus:'Cycling, easy movement, protein, sleep',ids:[],groups:[],week:programWeek(d),block:trainingBlock(d)};
+}
+function workoutState(date=localDateISO()){
+ return JSON.parse(localStorage.getItem("mtosWorkout:"+date)||'{"done":{},"custom":[]}');
+}
+function saveWorkoutState(state,date=localDateISO()){localStorage.setItem("mtosWorkout:"+date,JSON.stringify(state))}
+function targetState(date=localDateISO()){return JSON.parse(localStorage.getItem("mtosTargets:"+date)||"{}")}
+function saveTargetState(state,date=localDateISO()){localStorage.setItem("mtosTargets:"+date,JSON.stringify(state))}
+
+function renderDailyTargets(){
+ const date=localDateISO(),state=targetState(date);
+ const items=[
+  ["cal","Calories","Stay within target ±5%","on target"],
+  ["pro","Protein","Hit calculated protein target","100%"],
+  ["steps","Steps","Movement supports the cut","8–12k"],
+  ["sleep","Sleep","Protect tomorrow's performance","7h+"]
+ ];
+ qs("#dailyTargets").innerHTML=items.map(x=>`<label class="targetRow"><input type="checkbox" data-key="${x[0]}" ${state[x[0]]?"checked":""}><span><b>${x[1]}</b><span>${x[2]}</span></span><span class="targetValue">${x[3]}</span></label>`).join("");
+ qsa("#dailyTargets input").forEach(cb=>cb.addEventListener("change",()=>{const s=targetState(date);s[cb.dataset.key]=cb.checked;saveTargetState(s,date);updateTodayScore();}));
+}
+function workoutCompletion(date=localDateISO()){
+ const [y,m,d]=date.split("-").map(Number),plan=planForDate(new Date(y,m-1,d)),state=workoutState(date);
+ const keys=plan.ids.map(id=>"base:"+id).concat(state.custom.map(x=>"custom:"+x.id));
+ const done=keys.filter(k=>state.done[k]).length;
+ return {done,total:keys.length,pct:keys.length?done/keys.length:plan.ids.length?0:1};
+}
+function targetCompletion(date=localDateISO()){
+ const s=targetState(date),keys=["cal","pro","steps","sleep"],done=keys.filter(k=>s[k]).length;return {done,total:4,pct:done/4};
+}
+function updateTodayScore(){
+ const w=workoutCompletion(),t=targetCompletion();
+ const total=Math.round((w.pct*.7+t.pct*.3)*100);
+ qs("#exerciseDoneCount").textContent=w.done;qs("#exerciseTotalCount").textContent=w.total;qs("#sessionProgressBar").style.width=Math.round(w.pct*100)+"%";qs("#sessionPercent").textContent=Math.round(w.pct*100)+"%";
+ qs("#trainingScoreMini").textContent=Math.round(w.pct*100)+"%";qs("#targetScoreMini").textContent=Math.round(t.pct*100)+"%";
+ qs("#dailyScore").textContent=total+"%";qs("#heroScore").textContent=total+"%";qs("#dailyBar").style.width=total+"%";qs("#scoreRing").style.setProperty("--score",total);
+}
+
+function setLogKey(date=localDateISO()){return "mtosSets:"+date}
+function getSetLog(date=localDateISO()){return JSON.parse(localStorage.getItem(setLogKey(date))||"{}")}
+function saveSetLog(data,date=localDateISO()){localStorage.setItem(setLogKey(date),JSON.stringify(data))}
+function historicalSetLogs(){
+ const keys=Object.keys(localStorage).filter(k=>k.startsWith("mtosSets:")).sort();
+ return keys.map(k=>({date:k.replace("mtosSets:",""),data:JSON.parse(localStorage.getItem(k)||"{}")}));
+}
+function lastSessionForExercise(exId,beforeDate=localDateISO()){
+ const logs=historicalSetLogs().filter(x=>x.date<beforeDate&&x.data[exId]&&x.data[exId].some(s=>s.kg||s.reps));
+ return logs.length?logs.at(-1):null;
+}
+function beatTargetText(exId){
+ const last=lastSessionForExercise(exId);if(!last)return "First logged session — establish a clean baseline.";
+ const sets=last.data[exId], valid=sets.filter(s=>+s.reps>0), total=valid.reduce((a,s)=>a+(+s.reps||0),0);
+ const maxKg=Math.max(0,...valid.map(s=>+s.kg||0));
+ return maxKg?`Last: ${maxKg}kg • ${total} total reps. Beat the total cleanly before adding load.`:`Last: ${total} total reps. Beat the total with clean form.`;
+}
+function setLoggerHTML(e){
+ const date=localDateISO(),log=getSetLog(date),count=Math.max(1,parseInt(e.sets)||3);
+ const arr=log[e.id]||Array.from({length:count},()=>({kg:"",reps:"",done:false}));
+ while(arr.length<count)arr.push({kg:"",reps:"",done:false});
+ const last=lastSessionForExercise(e.id);
+ const lastText=last?last.data[e.id].filter(s=>s.kg||s.reps).map(s=>`${s.kg||"—"}kg×${s.reps||"—"}`).join(" / "):"No previous log";
+ return `<div class="setLogger">
+   <div class="lastSession"><b>LAST</b> · ${lastText}</div>
+   <div class="beatTarget"><b>TODAY:</b> ${beatTargetText(e.id)}</div>
+   <div class="setTable">
+    <div class="setHeader"><div>Set</div><div>kg</div><div>reps</div><div>✓</div></div>
+    ${arr.map((s,i)=>`<div class="setRow">
+      <div class="setNum">${i+1}</div>
+      <input inputmode="decimal" type="number" step=".5" min="0" data-setkg="${e.id}:${i}" value="${s.kg??""}" placeholder="kg">
+      <input inputmode="numeric" type="number" min="0" data-setreps="${e.id}:${i}" value="${s.reps??""}" placeholder="reps">
+      <input class="setDone" type="checkbox" data-setdone="${e.id}:${i}" ${s.done?"checked":""}>
+    </div>`).join("")}
+   </div>
+   <div class="exerciseActions"><button type="button" class="secondary saveSets" data-save-ex="${e.id}">Save sets</button><button type="button" class="ghost learnExercise" data-learn="${e.id}">Technique</button></div>
+ </div>`;
+}
+function wireSetLogger(){
+ qsa("[data-setkg],[data-setreps],[data-setdone]").forEach(el=>el.addEventListener("change",()=>{
+   const token=el.dataset.setkg||el.dataset.setreps||el.dataset.setdone,[exId,idxS]=token.split(":"),idx=+idxS,log=getSetLog();
+   if(!log[exId])log[exId]=[];while(log[exId].length<=idx)log[exId].push({kg:"",reps:"",done:false});
+   if(el.dataset.setkg)log[exId][idx].kg=el.value;
+   if(el.dataset.setreps)log[exId][idx].reps=el.value;
+   if(el.dataset.setdone)log[exId][idx].done=el.checked;
+   saveSetLog(log);
+ }));
+ qsa(".saveSets").forEach(b=>b.addEventListener("click",()=>{const exId=b.dataset.saveEx,log=getSetLog(),sets=log[exId]||[],complete=sets.length&&sets.every(s=>s.done||(+s.reps>0));
+   if(complete){const ws=workoutState();ws.done["base:"+exId]=true;saveWorkoutState(ws);renderTodaySmart();}
+ }));
+ qsa(".learnExercise").forEach(b=>b.addEventListener("click",()=>openExercise(b.dataset.learn)));
+}
+function updateNextExerciseBar(){
+ const bar=qs("#nextExerciseBar");if(!bar)return;
+ const plan=planForDate(new Date()),state=workoutState();
+ const next=plan.ids.find(id=>!state.done["base:"+id]);
+ if(!next){bar.classList.add("show");bar.innerHTML=`<div><b>Session complete</b><span>Good work. Leave the gym with something in reserve.</span></div><span>✓</span>`;return}
+ const e=exById(next);bar.classList.add("show");bar.innerHTML=`<div><span>NEXT</span><b>${e.name}</b></div><button type="button" class="secondary" id="jumpNextExercise">Open</button>`;
+ qs("#jumpNextExercise").addEventListener("click",()=>{const row=qs(`.todayRow[data-id="${next}"]`);if(row){row.classList.add("expanded");row.scrollIntoView({behavior:"smooth",block:"center"})}});
+}
+function activateMobileTab(target){
+ qsa('.tabbtn').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));
+ qsa('.tab').forEach(x=>x.classList.toggle('active',x.id===target));
+ qsa('[data-mobile-tab]').forEach(x=>x.classList.toggle('active',x.dataset.mobileTab===target));
+ const more=qs('#moreNavBtn');more.classList.toggle('active',!qsa('[data-mobile-tab]').some(x=>x.dataset.mobileTab===target));
+ const menu=qs('#mobileMoreMenu');menu.hidden=true;more.setAttribute('aria-expanded','false');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(target==='calendar')renderCalendarSmart();
+}
+function initMobileNav(){
+ qsa('[data-mobile-tab]').forEach(b=>b.addEventListener('click',()=>activateMobileTab(b.dataset.mobileTab)));
+ qsa('[data-more-tab]').forEach(b=>b.addEventListener('click',()=>activateMobileTab(b.dataset.moreTab)));
+ qs('#moreNavBtn').addEventListener('click',()=>{const menu=qs('#mobileMoreMenu');menu.hidden=!menu.hidden;qs('#moreNavBtn').setAttribute('aria-expanded',String(!menu.hidden));});
+}
+function updateMobileHeader(){
+ const d=new Date();
+ if(qs("#mobileDateLabel"))qs("#mobileDateLabel").textContent=new Intl.DateTimeFormat("en",{weekday:"short",day:"numeric",month:"short"}).format(d);
+ if(qs("#mobileCountdown")){const end=new Date("2027-02-21T23:59:59"),days=Math.max(0,Math.ceil((end-d)/86400000));qs("#mobileCountdown").textContent=days+"d";}
+}
+
+function renderTodaySmart(){
+ const now=new Date(),plan=planForDate(now),state=workoutState(),date=localDateISO();
+ qs("#todayWorkoutTitle").textContent=plan.name+" — "+plan.focus;
+ qs("#todayFocusLine").textContent=plan.focus;
+ qs("#todayWorkoutText").textContent=plan.ids.length?`Week ${plan.week} / 12 • Block ${plan.block}. ${supersetEnabled()?'Work in A1/A2 pairs;':'Straight sets;'} log loads/reps and progress cleanly.`:"Recovery / cycling day. Keep your rides, eat enough protein and protect upper-body recovery.";
+ const base=plan.ids.map((id,position)=>{const e=exById(id),key="base:"+id,done=!!state.done[key];const group=plan.groups?.findIndex(g=>g.includes(id))??-1;
+ const groupTitle=supersetEnabled()&&group>=0&&plan.groups[group][0]===id?`<div class="superHeader todayPair">PAIR ${String.fromCharCode(65+group)} • complete both, then rest ${pairRest()} sec</div>`:'';
+   return `${groupTitle}<div class="exerciseRow todayRow ${done?"completed":""}" data-id="${id}">
+    <input class="exerciseDone" type="checkbox" data-wkey="${key}" ${done?"checked":""} aria-label="Complete ${e.name}">
+    ${exerciseThumb(e)}
+    <div class="exerciseOpen"><b>${e.name}</b><span class="small">${e.muscle} • ${(exerciseVisuals[e.id]||{}).equipment||""}</span><div class="exerciseMetaLine"><span class="pill">${e.sets} sets</span><span class="pill">${e.reps} reps</span><span class="pill">RIR ${e.rir}</span></div></div>
+    <div class="rowPrescription"><strong>${e.sets} × ${e.reps}</strong><small>RIR ${e.rir}</small></div>
+    ${setLoggerHTML(e)}
+   </div>`;
+ }).join("");
+ const custom=state.custom.map(x=>`<div class="exerciseRow todayRow customExercise ${state.done["custom:"+x.id]?"completed":""}">
+    <input class="exerciseDone" type="checkbox" data-wkey="custom:${x.id}" ${state.done["custom:"+x.id]?"checked":""}>
+    <div class="miniVis"><span style="font-size:22px">＋</span></div><div><b>${x.name}</b><span class="small">Custom exercise</span></div><div class="rowPrescription"><strong>${x.dose||"—"}</strong></div>
+   </div>`).join("");
+ qs("#todayExercises").innerHTML=base+custom;
+ qsa("#todayExercises .exerciseOpen").forEach(el=>el.addEventListener("click",()=>{
+   const row=el.closest(".todayRow"); if(row.dataset.id)row.classList.toggle("expanded");
+ }));
+ qsa("#todayExercises .miniVis").forEach(el=>{const row=el.closest(".todayRow");if(row.dataset.id)el.addEventListener("click",()=>row.classList.toggle("expanded"))});
+ wireSetLogger();updateNextExerciseBar();
+ qsa("#todayExercises input[data-wkey]").forEach(cb=>cb.addEventListener("change",()=>{
+   const s=workoutState(date);s.done[cb.dataset.wkey]=cb.checked;saveWorkoutState(s,date);renderTodaySmart();updateCalendarIfOpen();
+ }));
+ updateTodayScore();
+ const macro=JSON.parse(localStorage.getItem("mtosMacros")||"null");
+ if(macro){
+   const sex=macro.sex,age=+macro.age,h=+macro.h,w=+macro.w,af=+macro.af,def=+macro.def,pkg=+macro.pkg,mode=macro.mode;
+   const bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161),cal=Math.round((bmr*af)*(1-def)/10)*10,p=Math.round(w*pkg);
+   if(qs("#mobileCalories"))qs("#mobileCalories").textContent=cal;
+   if(qs("#mobileProtein"))qs("#mobileProtein").textContent=p+"g";
+ }
+}
+function resetTodayWorkout(){
+ const s=workoutState();s.done={};saveWorkoutState(s);renderTodaySmart();updateCalendarIfOpen();
+}
+function addCustomExercise(){
+ const name=qs("#customExerciseName").value.trim(),dose=qs("#customExerciseDose").value.trim();if(!name)return;
+ const s=workoutState();s.custom.push({id:"x"+Date.now().toString(36),name,dose});saveWorkoutState(s);qs("#customExerciseName").value="";qs("#customExerciseDose").value="";renderTodaySmart();
+}
+
+let calCursor=new Date(),calSelected=localDateISO();
+function phaseNameFor(d){return ['Foundation','Overload','Specialization'][trainingBlock(d)-1];}
+function renderCalendarSmart(){
+ const grid=qs("#calendarGrid");if(!grid)return;
+ const y=calCursor.getFullYear(),m=calCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,last=new Date(y,m+1,0).getDate(),prevLast=new Date(y,m,0).getDate();
+ qs("#calendarTitle").textContent=new Intl.DateTimeFormat("en",{month:"long",year:"numeric"}).format(first);
+ const cells=[];
+ for(let i=0;i<42;i++){
+  let n,mm=m,yy=y,out=false;if(i<start){n=prevLast-start+i+1;mm=m-1;out=true}else if(i>=start+last){n=i-start-last+1;mm=m+1;out=true}else n=i-start+1;
+  const d=new Date(yy,mm,n),iso=localDateISO(d),plan=planForDate(d),w=workoutCompletion(iso),t=targetCompletion(iso),combined=Math.round((w.pct*.7+t.pct*.3)*100);
+  const inProgram=d>=new Date(2026,10,30)&&d<=new Date(2027,1,21);
+  const cls=combined>=95?"full":combined>0&&combined<95?"partial":"";
+  cells.push(`<button type="button" class="calCell ${out?"out":""} ${iso===localDateISO()?"today":""} ${iso===calSelected?"selected":""} ${cls} ${!plan.ids.length?"rest":""}" data-date="${iso}">
+    <span class="calNum">${n}</span><span class="calStatus"></span>
+    <div class="calLabel">${inProgram?plan.name.replace(" — ","<br>"):""}</div>
+    <div class="calPhase">${inProgram?phaseNameFor(d):""}</div>
+  </button>`);
+ }
+ grid.innerHTML=cells.join("");
+ qsa("#calendarGrid .calCell").forEach(c=>c.addEventListener("click",()=>{calSelected=c.dataset.date;renderCalendarSmart();renderCalendarSide(calSelected)}));
+ renderCalendarSide(calSelected);
+}
+function renderCalendarSide(iso){
+ const side=qs("#calendarSide");if(!side)return;const [y,m,d]=iso.split("-").map(Number),dt=new Date(y,m-1,d),plan=planForDate(dt),w=workoutCompletion(iso),t=targetCompletion(iso);
+ side.innerHTML=`<div class="eyebrow">${new Intl.DateTimeFormat("en",{weekday:"long",day:"numeric",month:"long"}).format(dt)}</div>
+ <h2>${plan.name}</h2><p>${plan.focus}</p>
+ <div class="calStatGrid"><div class="calStat"><span>Workout</span><b>${Math.round(w.pct*100)}%</b></div><div class="calStat"><span>Daily targets</span><b>${Math.round(t.pct*100)}%</b></div><div class="calStat"><span>Phase</span><b style="font-size:13px">${phaseNameFor(dt)}</b></div><div class="calStat"><span>Exercises</span><b>${w.done}/${w.total}</b></div></div>
+ <h3>${plan.ids.length?"Planned session":"Recovery plan"}</h3>
+ ${plan.ids.length?plan.ids.map(id=>{const e=exById(id);return `<div class="calendarExercise"><b>${e.name}</b><span>${e.sets}×${e.reps}</span></div>`}).join(""):`<div class="cue"><b>Keep it simple.</b><br><span class="small">${dt.getDay()===0?"Steps, recovery and weekly check-in.":"Steps + optional easy Zone 2. No junk fatigue."}</span></div>`}`;
+}
+function updateCalendarIfOpen(){if(qs("#calendar")&&qs("#calendar").classList.contains("active"))renderCalendarSmart();}
+
+function init(){
+ initTabs();initMobileNav();updateMobileHeader();renderAcademy();renderTraining();renderTodaySmart();renderDailyTargets();phases();renderRecipes();loadMacros();renderCheckins();countdown();renderCalendarSmart();
+ qs("#saveDay").addEventListener("click",saveDay);qs("#calcMacros").addEventListener("click",calculate);qs("#addCheckin").addEventListener("click",addCheckin);
+ qs("#toggleAddExercise").addEventListener("click",()=>qs("#addExercisePanel").classList.toggle("open"));
+ qs("#addExerciseBtn").addEventListener("click",addCustomExercise);
+ qs("#resetWorkoutToday").addEventListener("click",resetTodayWorkout);
+ qs("#calendarPrev").addEventListener("click",()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);renderCalendarSmart()});
+ qs("#calendarNext").addEventListener("click",()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);renderCalendarSmart()});
+ qs("#ciDate").value=new Date().toISOString().slice(0,10);
+ qs("#closeModal").addEventListener("click",()=>qs("#exerciseModal").classList.remove("open"));qs("#exerciseModal").addEventListener("click",e=>{if(e.target===qs("#exerciseModal"))qs("#exerciseModal").classList.remove("open")});
+ qs("#resetData").addEventListener("click",()=>{if(confirm("Reset all locally stored Marvel Transformation data?")){["mtosDaily","mtosMacros","mtosCheckins"].forEach(k=>localStorage.removeItem(k));
+ Object.keys(localStorage).filter(k=>k.startsWith("mtosWorkout:")||k.startsWith("mtosTargets:")||k.startsWith("mtosSets:")).forEach(k=>localStorage.removeItem(k));location.reload()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")qs("#exerciseModal").classList.remove("open")});
+}
+init();
+</script>
+</body>
+</html>
