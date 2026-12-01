@@ -75,7 +75,7 @@ function check(name,body){
 check('Every catalogue entry has a valid embedded exercise image', `
   assert.equal(exercises.length,60);assert.equal(exercises.filter(e=>!catalogueMeta(e.id).legacy).length,53);
   for(const e of exercises){
-    const src=IMAGES[e.id];assert(src&&/^data:image\/(?:webp|jpeg);base64,/.test(src),'missing image: '+e.id);
+    const src=IMAGES[e.id];assert(src&&(src.startsWith('data:image/webp;base64,')||src.startsWith('data:image/jpeg;base64,')),'missing image: '+e.id);
     const bytes=Buffer.from(src.split(',')[1],'base64');
     if(src.startsWith('data:image/webp;base64,')){assert.equal(bytes.subarray(0,4).toString(),'RIFF',e.id);assert.equal(bytes.subarray(8,12).toString(),'WEBP',e.id)}
     else {assert.equal(bytes[0],0xff,e.id);assert.equal(bytes[1],0xd8,e.id)}assert(bytes.length>1000,e.id);
@@ -116,7 +116,7 @@ check('One-time physique upgrade activates four days without altering records or
   assert.equal(state.config.plan,'starter');assert.equal(JSON.stringify(state.schedule.days),JSON.stringify([0,3]));
   assert.equal(JSON.stringify(state.active),before.active);
 `);
-check('All 384 routine/week/length/readiness builds are internally valid', `
+check('All 432 routine/week/length/readiness builds are internally valid', `
   testFresh();let cases=0;
   for(const key of Object.keys(PHYSIQUE_ROUTINES))for(let week=1;week<=12;week++)for(const length of ['full','short'])for(const easier of [false,true]){
     const r=buildRoutine(key,week,length,{easier});cases++;
@@ -136,7 +136,7 @@ check('All 384 routine/week/length/readiness builds are internally valid', `
       assert.equal(r.items.indexOf(group[1]),r.items.indexOf(group[0])+1);
     }
   }
-  assert.equal(cases,384);globalThis.buildCases=cases;
+  assert.equal(cases,432);globalThis.buildCases=cases;
 `);
 check('All four core days have distinct movement sets in every block', `
   testFresh();for(const week of [1,5,9]){
