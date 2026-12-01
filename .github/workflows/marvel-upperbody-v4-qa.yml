@@ -1,0 +1,29 @@
+name: Marvel OS upper-body integration QA
+on:
+  push:
+    branches: [marvel-upperbody-v4-20261201]
+    paths:
+      - 'marvel-os/index.html'
+      - 'marvel-os/tests/regression.cjs'
+      - '.github/workflows/marvel-upperbody-v4-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('marvel-os/index.html').read_text()
+          scripts = re.findall(r'<script\b[^>]*>([\s\S]*?)</script>', html, re.I)
+          assert scripts, 'No inline scripts found'
+          Path('/tmp/marvel-os-inline.js').write_text('\n'.join(scripts))
+          PY
+          node --check /tmp/marvel-os-inline.js
+      - name: Run functional regression suite
+        run: node marvel-os/tests/regression.cjs
